@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>把 Cocoon AI 架构图生成器改造成 OpenClaw Skill | Lieakks&#39; Zone</title><meta name="description" content="记录将 Cocoon AI 的暗色主题 SVG 架构图生成器按 OpenClaw Skill 规范重构并保留视觉层的改造过程。"><meta name="theme-color" content="#0d9488"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://lieakks.com/blog/transform-cocoon-skill-to-openclaw/"><link rel="alternate" type="application/rss+xml" title="Lieakks' Zone RSS" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="把 Cocoon AI 架构图生成器改造成 OpenClaw Skill | Lieakks' Zone"><meta property="og:description" content="记录将 Cocoon AI 的暗色主题 SVG 架构图生成器按 OpenClaw Skill 规范重构并保留视觉层的改造过程。"><meta property="og:url" content="https://lieakks.com/blog/transform-cocoon-skill-to-openclaw/"><meta property="og:site_name" content="Lieakks' Zone"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : prefersDark
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/about.BWtGjIZj.css">
+<style>.article-grid[data-astro-cid-4sn4zg3r]{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}.article-grid[data-astro-cid-4sn4zg3r].has-toc{grid-template-columns:minmax(0,1fr) 250px}.article-main[data-astro-cid-4sn4zg3r]{min-width:0;display:flex;flex-direction:column;gap:1.25rem}.article-header[data-astro-cid-4sn4zg3r] h1[data-astro-cid-4sn4zg3r]{font-size:clamp(1.6rem,3vw,2.15rem);margin:.65rem 0 .75rem}.breadcrumb[data-astro-cid-4sn4zg3r]{display:flex;align-items:center;gap:.45rem;font-size:.86rem;color:var(--text-muted)}.article-meta[data-astro-cid-4sn4zg3r]{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.86rem;color:var(--text-muted);margin-bottom:.9rem}.article-tags[data-astro-cid-4sn4zg3r]{display:flex;flex-wrap:wrap;gap:.4rem}.article-body[data-astro-cid-4sn4zg3r]{padding:2rem}.toc-sidebar[data-astro-cid-4sn4zg3r]{position:sticky;top:84px}.toc-box[data-astro-cid-4sn4zg3r]{padding:1.15rem;max-height:calc(100vh - 110px);overflow-y:auto}.toc-heading[data-astro-cid-4sn4zg3r]{font-size:.92rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-bottom:.65rem}.toc-list[data-astro-cid-4sn4zg3r]{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.28rem}.toc-depth-3[data-astro-cid-4sn4zg3r]{padding-left:.85rem}.toc-list[data-astro-cid-4sn4zg3r] a[data-astro-cid-4sn4zg3r]{display:block;padding:.24rem .5rem;border-radius:var(--radius-sm);font-size:.85rem;color:var(--text-muted);border-left:2px solid transparent}.toc-list[data-astro-cid-4sn4zg3r] a[data-astro-cid-4sn4zg3r]:hover,.toc-list[data-astro-cid-4sn4zg3r] a[data-astro-cid-4sn4zg3r].is-active{color:var(--accent);background:var(--accent-soft);border-left-color:var(--accent)}.mobile-toc[data-astro-cid-4sn4zg3r]{display:none;padding:.9rem 1.15rem}.mobile-toc[data-astro-cid-4sn4zg3r] summary[data-astro-cid-4sn4zg3r]{cursor:pointer;font-weight:600;color:var(--text-primary)}.mobile-toc[data-astro-cid-4sn4zg3r] .toc-list[data-astro-cid-4sn4zg3r]{margin-top:.75rem}.post-nav-card[data-astro-cid-4sn4zg3r]{display:flex;flex-direction:column;gap:.3rem;height:100%}.post-nav-right[data-astro-cid-4sn4zg3r]{text-align:right}.post-nav-label[data-astro-cid-4sn4zg3r]{font-size:.8rem;color:var(--text-muted)}.post-nav-title[data-astro-cid-4sn4zg3r]{font-weight:600;color:var(--text-primary);font-size:.96rem}@media(max-width:960px){.article-grid[data-astro-cid-4sn4zg3r].has-toc{grid-template-columns:minmax(0,1fr)}.toc-sidebar[data-astro-cid-4sn4zg3r]{display:none}.mobile-toc[data-astro-cid-4sn4zg3r]{display:block}}@media(max-width:640px){.article-body[data-astro-cid-4sn4zg3r]{padding:1.25rem}}
+</style></head> <body> <a class="skip-link" href="#main-content">跳到正文</a> <header class="site-header" data-astro-cid-3ef6ksr2> <div class="container header-inner" data-astro-cid-3ef6ksr2> <a href="/" class="brand-link" data-astro-cid-3ef6ksr2> <img src="/favicon.svg" alt="" class="brand-mark" width="28" height="28" data-astro-cid-3ef6ksr2> <span data-astro-cid-3ef6ksr2>Lieakks&#39; Zone</span> </a> <nav class="nav-links" aria-label="主导航" data-astro-cid-3ef6ksr2> <a href="/" class="nav-link" data-astro-cid-3ef6ksr2> 首页 </a><a href="/tools/" class="nav-link" data-astro-cid-3ef6ksr2> 工具箱 </a><a href="/projects/" class="nav-link" data-astro-cid-3ef6ksr2> 项目 </a><a href="/blog/" class="nav-link is-active" aria-current="page" data-astro-cid-3ef6ksr2> 文章 </a><a href="/now/" class="nav-link" data-astro-cid-3ef6ksr2> 近况 </a><a href="/about/" class="nav-link" data-astro-cid-3ef6ksr2> 关于 </a> </nav> <div class="header-actions" data-astro-cid-3ef6ksr2> <button id="open-search-btn" type="button" class="icon-btn" aria-label="全站搜索 (Ctrl+K)" title="全站搜索 (Ctrl+K)" data-astro-cid-3ef6ksr2> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <circle cx="11" cy="11" r="8" data-astro-cid-3ef6ksr2></circle> <path d="m21 21-4.3-4.3" data-astro-cid-3ef6ksr2></path> </svg> <span data-astro-cid-3ef6ksr2>搜索</span> <span class="kbd-hint" data-astro-cid-3ef6ksr2>⌘K</span> </button> <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="切换浅色/深色主题" title="切换浅色/深色主题" data-astro-cid-3ef6ksr2> <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <circle cx="12" cy="12" r="4" data-astro-cid-3ef6ksr2></circle> <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" data-astro-cid-3ef6ksr2></path> </svg> <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" data-astro-cid-3ef6ksr2></path> </svg> </button> <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-toggle" aria-label="展开菜单" aria-expanded="false" aria-controls="mobile-nav" data-astro-cid-3ef6ksr2> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <path d="M4 6h16M4 12h16M4 18h16" data-astro-cid-3ef6ksr2></path> </svg> </button> </div> </div> <div id="mobile-nav" class="mobile-nav" hidden data-astro-cid-3ef6ksr2> <nav class="mobile-nav-list" aria-label="移动端导航" data-astro-cid-3ef6ksr2> <a href="/" class="nav-link" data-astro-cid-3ef6ksr2> 首页 </a><a href="/tools/" class="nav-link" data-astro-cid-3ef6ksr2> 工具箱 </a><a href="/projects/" class="nav-link" data-astro-cid-3ef6ksr2> 项目 </a><a href="/blog/" class="nav-link is-active" data-astro-cid-3ef6ksr2> 文章 </a><a href="/now/" class="nav-link" data-astro-cid-3ef6ksr2> 近况 </a><a href="/about/" class="nav-link" data-astro-cid-3ef6ksr2> 关于 </a> </nav> </div> </header>  <script>
+  (() => {
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+      });
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileNav.hasAttribute('hidden');
+        if (isHidden) {
+          mobileNav.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileNav.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
+</script> <main id="main-content">  <section class="page-section post-page-wrap" data-astro-cid-4sn4zg3r> <div class="container article-grid has-toc" data-astro-cid-4sn4zg3r> <article class="article-main" data-astro-cid-4sn4zg3r> <header class="article-header card" data-astro-cid-4sn4zg3r> <nav class="breadcrumb" aria-label="面包屑导航" data-astro-cid-4sn4zg3r> <a href="/blog/" data-astro-cid-4sn4zg3r>文章</a> <span aria-hidden="true" data-astro-cid-4sn4zg3r>/</span> <a href="/blog/?category=%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0" data-astro-cid-4sn4zg3r> 技术笔记 </a> </nav> <h1 data-astro-cid-4sn4zg3r>把 Cocoon AI 架构图生成器改造成 OpenClaw Skill</h1> <div class="article-meta tabular" data-astro-cid-4sn4zg3r> <span data-astro-cid-4sn4zg3r>发布于 2026-04-14</span>  <span data-astro-cid-4sn4zg3r>·</span> <span data-astro-cid-4sn4zg3r>约 2 分钟阅读</span> </div> <div class="article-tags" data-astro-cid-4sn4zg3r> <a href="/blog/?tag=OpenClaw" class="chip" data-astro-cid-4sn4zg3r>
+#OpenClaw </a><a href="/blog/?tag=Skill" class="chip" data-astro-cid-4sn4zg3r>
+#Skill </a><a href="/blog/?tag=Architecture" class="chip" data-astro-cid-4sn4zg3r>
+#Architecture </a><a href="/blog/?tag=SVG" class="chip" data-astro-cid-4sn4zg3r>
+#SVG </a><a href="/blog/?tag=%E6%94%B9%E9%80%A0" class="chip" data-astro-cid-4sn4zg3r>
+#改造 </a> </div> </header> <details class="mobile-toc card" data-astro-cid-4sn4zg3r> <summary data-astro-cid-4sn4zg3r>文章目录（7 节）</summary> <ul class="toc-list" data-astro-cid-4sn4zg3r> <li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#原工具长什么样" data-astro-cid-4sn4zg3r>原工具长什么样</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#改造过程" data-astro-cid-4sn4zg3r>改造过程</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#补-yaml-frontmatter" data-astro-cid-4sn4zg3r>补 YAML frontmatter</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#调整资源路径" data-astro-cid-4sn4zg3r>调整资源路径</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#保留原设计" data-astro-cid-4sn4zg3r>保留原设计</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#验证" data-astro-cid-4sn4zg3r>验证</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#小结" data-astro-cid-4sn4zg3r>小结</a> </li> </ul> </details> <div class="card article-body prose" id="article-prose" data-astro-cid-4sn4zg3r> <p>之前在 Cocoon AI 那边看到一个架构图生成器（architecture-diagram-generator），能用自然语言描述生成暗色主题的 SVG 架构图，效果挺不错的。后来开始用 OpenClaw，就想把这个工具搬过来，做成 OpenClaw 可以直接调用的 skill。</p>
+<h2 id="原工具长什么样">原工具长什么样</h2>
+<p>这个工具的核心功能是：输入一段自然语言描述，输出一个独立的 HTML 文件，里面内嵌了 SVG 架构图。设计上有一些特点：</p>
+<ul>
+<li>暗色主题</li>
+<li>不同类型的组件用不同颜色区分（前端青色、后端绿色、数据库紫色、云服务琥珀色）</li>
+<li>用 JetBrains Mono 字体</li>
+<li>处理了箭头遮挡的问题</li>
+</ul>
+<p>视觉效果还不错，所以我的改造策略是<strong>不动视觉层，只补齐兼容层</strong>。</p>
+<h2 id="改造过程">改造过程</h2>
+<p>OpenClaw 对 skill 有两个基本要求：SKILL.md 顶部要有 YAML frontmatter（name + description），资源文件要放在约定的目录结构里。</p>
+<h3 id="补-yaml-frontmatter">补 YAML frontmatter</h3>
+<p>在 SKILL.md 最上面加上：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">---</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">architecture-diagram</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">description</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">生成专业暗色主题系统架构图，输出为独立 HTML 文件（内嵌 SVG）。适用于系统架构图、基础设施图、云架构可视化、网络拓扑图等。</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">---</span></span></code></pre>
+<p><code>name</code> 是 skill 的标识符，<code>description</code> 是触发条件——当你用自然语言提到架构图相关的需求时，OpenClaw 会根据这个描述判断要不要调用这个 skill。其他字段像 version、license 这些看需要加。</p>
+<h3 id="调整资源路径">调整资源路径</h3>
+<p>原来的模板 HTML 是直接写在 SKILL.md 里面的，这样不太方便。OpenClaw 有个约定的目录结构，把模板放到 <code>assets/</code> 目录下：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>/your/openclaw/skills/architecture-diagram/</span></span>
+<span class="line"><span>├── SKILL.md</span></span>
+<span class="line"><span>└── assets/</span></span>
+<span class="line"><span>    └── template.html</span></span></code></pre>
+<p>SKILL.md 负责指令逻辑，assets/ 放模板、样式、字体这些静态资源。这样 SKILL.md 清爽很多，不用塞一大堆 HTML 代码。</p>
+<h3 id="保留原设计">保留原设计</h3>
+<p>配色方案完全没改，原来怎么样就怎么样：</p>
+<table>
+<thead>
+<tr>
+<th>组件类型</th>
+<th>颜色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前端</td>
+<td>青色</td>
+</tr>
+<tr>
+<td>后端</td>
+<td>绿色</td>
+</tr>
+<tr>
+<td>数据库</td>
+<td>紫色</td>
+</tr>
+<tr>
+<td>云服务</td>
+<td>琥珀色</td>
+</tr>
+<tr>
+<td>安全边界</td>
+<td>玫瑰色</td>
+</tr>
+</tbody>
+</table>
+<p>分工很明确：OpenClaw 管调用，Cocoon AI 管视觉。</p>
+<h2 id="验证">验证</h2>
+<p>改造完跑一下 <code>openclaw skills list</code>，看到 <code>✓ ready | 🏗️ architecture-diagram</code> 就说明识别到了。</p>
+<p>然后拿一个真实项目的组件清单测试了一下，生成的 HTML 直接用浏览器打开：</p>
+<ul>
+<li>暗色主题正常显示</li>
+<li>组件按类型正确分色</li>
+<li>SVG 渲染正常</li>
+<li>箭头和连线没有遮挡</li>
+</ul>
+<h2 id="小结">小结</h2>
+<p>改造其实就三件事：补 frontmatter、资源移到 assets/、保留原设计不动。整个过程不大，但把一个原本面向 Claude.ai 的工具变成了 OpenClaw 里可以直接用的 skill，以后画架构图就方便了。</p> </div> <nav class="post-nav grid-2" aria-label="上下篇导航" data-astro-cid-4sn4zg3r> <div data-astro-cid-4sn4zg3r> <a href="/blog/obsidian-to-hexo-publish-manual-git/" class="card card-interactive post-nav-card" data-astro-cid-4sn4zg3r> <span class="post-nav-label" data-astro-cid-4sn4zg3r>← 较新一篇</span> <span class="post-nav-title" data-astro-cid-4sn4zg3r>从 Obsidian 直写 Hexo（软链接 + 手动 git push）</span> </a> </div> <div data-astro-cid-4sn4zg3r> <a href="/blog/problems-creating-first-post/" class="card card-interactive post-nav-card post-nav-right" data-astro-cid-4sn4zg3r> <span class="post-nav-label" data-astro-cid-4sn4zg3r>较早一篇 →</span> <span class="post-nav-title" data-astro-cid-4sn4zg3r>在创建第一条post时遇到的问题</span> </a> </div> </nav> </article> <aside class="toc-sidebar" aria-label="文章目录" data-astro-cid-4sn4zg3r> <div class="card toc-box" data-astro-cid-4sn4zg3r> <h2 class="toc-heading" data-astro-cid-4sn4zg3r>目录</h2> <ul class="toc-list" id="desktop-toc-list" data-astro-cid-4sn4zg3r> <li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#原工具长什么样" class="toc-link" data-slug="原工具长什么样" data-astro-cid-4sn4zg3r> 原工具长什么样 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#改造过程" class="toc-link" data-slug="改造过程" data-astro-cid-4sn4zg3r> 改造过程 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#补-yaml-frontmatter" class="toc-link" data-slug="补-yaml-frontmatter" data-astro-cid-4sn4zg3r> 补 YAML frontmatter </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#调整资源路径" class="toc-link" data-slug="调整资源路径" data-astro-cid-4sn4zg3r> 调整资源路径 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#保留原设计" class="toc-link" data-slug="保留原设计" data-astro-cid-4sn4zg3r> 保留原设计 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#验证" class="toc-link" data-slug="验证" data-astro-cid-4sn4zg3r> 验证 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#小结" class="toc-link" data-slug="小结" data-astro-cid-4sn4zg3r> 小结 </a> </li> </ul> </div> </aside> </div> </section>  </main> <footer class="site-footer"> <div class="container footer-inner"> <div> <span>© 2023–2026 Lieakks</span> <span aria-hidden="true"> · </span> <span>Keep moving</span> </div> <div class="footer-links"> <a href="/tools/">工具箱</a> <a href="/projects/">项目</a> <a href="/blog/">文章</a> <a href="/now/">近况</a> <a href="/rss.xml">RSS</a> <a href="/sitemap-index.xml">Sitemap</a> <a href="https://github.com/Lieakks" target="_blank" rel="noopener noreferrer">GitHub</a> </div> </div> </footer> <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden> <div class="search-dialog"> <div class="search-input-row"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="8"></circle> <path d="m21 21-4.3-4.3"></path> </svg> <label id="search-modal-title" for="search-input" class="skip-link">全站搜索</label> <input id="search-input" type="search" placeholder="搜索文章、工程计算、图片压缩或开源项目…" autocomplete="off" spellcheck="false"> <button id="close-search-btn" type="button" class="btn btn-sm">ESC</button> </div> <div id="search-results" class="search-results"> <div class="search-empty">输入关键词开始搜索（例如：Ubuntu、螺纹、Playwright、dsh-plugins）</div> </div> <div class="search-footer"> <span>支持 ↑ / ↓ 选择，Enter 打开</span> <span id="search-count">全站离线索引</span> </div> </div> </div> <script>
+  (() => {
+    const modal = document.getElementById('search-modal');
+    const openBtn = document.getElementById('open-search-btn');
+    const closeBtn = document.getElementById('close-search-btn');
+    const input = document.getElementById('search-input');
+    const resultsEl = document.getElementById('search-results');
+    const countEl = document.getElementById('search-count');
+
+    if (!modal || !input || !resultsEl || !countEl) return;
+
+    let indexData = null;
+    let selectedIdx = -1;
+    let currentMatches = [];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function ensureIndex() {
+      if (indexData) return indexData;
+      try {
+        const res = await fetch('/search-index.json');
+        indexData = await res.json();
+        countEl.textContent = `已索引 ${indexData.length} 项内容`;
+      } catch {
+        indexData = [];
+        countEl.textContent = '索引加载失败';
+      }
+      return indexData;
+    }
+
+    function scoreItem(item, terms) {
+      const title = (item.title || '').toLowerCase();
+      const desc = (item.description || '').toLowerCase();
+      const tags = (item.tags || []).join(' ').toLowerCase();
+      const body = (item.content || '').toLowerCase();
+      let score = 0;
+
+      for (const term of terms) {
+        let hit = false;
+        if (title.includes(term)) {
+          score += 12;
+          hit = true;
+        }
+        if (tags.includes(term)) {
+          score += 8;
+          hit = true;
+        }
+        if (desc.includes(term)) {
+          score += 5;
+          hit = true;
+        }
+        if (body.includes(term)) {
+          score += 2;
+          hit = true;
+        }
+        if (!hit) return 0;
+      }
+      return score;
+    }
+
+    function renderResults(query) {
+      if (!indexData) return;
+      const trimmed = query.trim().toLowerCase();
+      if (!trimmed) {
+        currentMatches = indexData.slice(0, 8);
+        selectedIdx = currentMatches.length > 0 ? 0 : -1;
+        countEl.textContent = `推荐入口 · 共 ${indexData.length} 项`;
+      } else {
+        const terms = trimmed.split(/\s+/).filter(Boolean);
+        currentMatches = indexData
+          .map((item) => ({ item, score: scoreItem(item, terms) }))
+          .filter((entry) => entry.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 12)
+          .map((entry) => entry.item);
+        selectedIdx = currentMatches.length > 0 ? 0 : -1;
+        countEl.textContent = `找到 ${currentMatches.length} 条结果`;
+      }
+
+      if (currentMatches.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">没有找到匹配 “${escapeHtml(query)}” 的内容</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = currentMatches
+        .map((item, idx) => {
+          const activeClass = idx === selectedIdx ? ' is-selected' : '';
+          return `
+            <a class="search-item${activeClass}" href="${escapeHtml(item.url)}" data-idx="${idx}">
+              <div class="search-item-head">
+                <span class="search-item-title">${escapeHtml(item.title)}</span>
+                <span class="chip chip-accent">${escapeHtml(item.type)}</span>
+              </div>
+              <div class="search-item-desc">${escapeHtml(item.description)}</div>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
+    function updateSelection(nextIdx) {
+      const items = resultsEl.querySelectorAll('.search-item');
+      if (items.length === 0) return;
+      selectedIdx = (nextIdx + items.length) % items.length;
+      items.forEach((el, i) => {
+        el.classList.toggle('is-selected', i === selectedIdx);
+        if (i === selectedIdx) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function openModal() {
+      modal.removeAttribute('hidden');
+      input.focus();
+      await ensureIndex();
+      renderResults(input.value);
+    }
+
+    function closeModal() {
+      modal.setAttribute('hidden', '');
+    }
+
+    if (openBtn) {
+      openBtn.addEventListener('click', openModal);
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeModal);
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    input.addEventListener('input', () => {
+      renderResults(input.value);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        updateSelection(selectedIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        updateSelection(selectedIdx - 1);
+      } else if (e.key === 'Enter' && selectedIdx >= 0 && currentMatches[selectedIdx]) {
+        e.preventDefault();
+        window.location.href = currentMatches[selectedIdx].url;
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.hasAttribute('hidden')) {
+          openModal();
+        } else {
+          closeModal();
+        }
+      } else if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+        closeModal();
+      }
+    });
+  })();
+</script> </body></html>  <script>
+  (() => {
+    const prose = document.getElementById('article-prose');
+    if (prose) {
+      prose.querySelectorAll('pre').forEach((pre) => {
+        if (pre.parentElement && pre.parentElement.classList.contains('code-block-wrap')) {
+          return;
+        }
+        const wrap = document.createElement('div');
+        wrap.className = 'code-block-wrap';
+        pre.parentNode?.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-code-btn';
+        btn.textContent = '复制';
+        btn.setAttribute('aria-label', '复制代码块内容');
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code');
+          const text = code ? code.innerText : pre.innerText;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = '已复制';
+            btn.classList.add('is-copied');
+            setTimeout(() => {
+              btn.textContent = '复制';
+              btn.classList.remove('is-copied');
+            }, 2000);
+          } catch {
+            btn.textContent = '复制失败';
+            setTimeout(() => {
+              btn.textContent = '复制';
+            }, 1500);
+          }
+        });
+        wrap.appendChild(btn);
+      });
+
+      prose.querySelectorAll('table').forEach((table) => {
+        if (table.parentElement && table.parentElement.classList.contains('table-scroll')) {
+          return;
+        }
+        const scrollWrap = document.createElement('div');
+        scrollWrap.className = 'table-scroll';
+        table.parentNode?.insertBefore(scrollWrap, table);
+        scrollWrap.appendChild(table);
+      });
+    }
+
+    const tocLinks = Array.from(document.querySelectorAll('#desktop-toc-list .toc-link'));
+    if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+      const headings = tocLinks
+        .map((link) => {
+          const slug = link.getAttribute('data-slug');
+          return slug ? document.getElementById(slug) : null;
+        })
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              tocLinks.forEach((l) =>
+                l.classList.toggle('is-active', l.getAttribute('data-slug') === id)
+              );
+              break;
+            }
+          }
+        },
+        { rootMargin: '-88px 0px -70% 0px', threshold: 0.1 }
+      );
+
+      headings.forEach((h) => observer.observe(h));
+    }
+  })();
+</script>

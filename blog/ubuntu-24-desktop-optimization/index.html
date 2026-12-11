@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ubuntu 24.04 桌面美化与体验优化实战 | Lieakks&#39; Zone</title><meta name="description" content="记录从 Windows 切换到 Ubuntu 24.04 后的系统调优、WhiteSur Mac 风格美化、编程字体、Fcitx5 中文输入法与快捷键实战配置及踩坑。"><meta name="theme-color" content="#0d9488"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://lieakks.com/blog/ubuntu-24-desktop-optimization/"><link rel="alternate" type="application/rss+xml" title="Lieakks' Zone RSS" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Ubuntu 24.04 桌面美化与体验优化实战 | Lieakks' Zone"><meta property="og:description" content="记录从 Windows 切换到 Ubuntu 24.04 后的系统调优、WhiteSur Mac 风格美化、编程字体、Fcitx5 中文输入法与快捷键实战配置及踩坑。"><meta property="og:url" content="https://lieakks.com/blog/ubuntu-24-desktop-optimization/"><meta property="og:site_name" content="Lieakks' Zone"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : prefersDark
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/about.BWtGjIZj.css">
+<style>.article-grid[data-astro-cid-4sn4zg3r]{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}.article-grid[data-astro-cid-4sn4zg3r].has-toc{grid-template-columns:minmax(0,1fr) 250px}.article-main[data-astro-cid-4sn4zg3r]{min-width:0;display:flex;flex-direction:column;gap:1.25rem}.article-header[data-astro-cid-4sn4zg3r] h1[data-astro-cid-4sn4zg3r]{font-size:clamp(1.6rem,3vw,2.15rem);margin:.65rem 0 .75rem}.breadcrumb[data-astro-cid-4sn4zg3r]{display:flex;align-items:center;gap:.45rem;font-size:.86rem;color:var(--text-muted)}.article-meta[data-astro-cid-4sn4zg3r]{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.86rem;color:var(--text-muted);margin-bottom:.9rem}.article-tags[data-astro-cid-4sn4zg3r]{display:flex;flex-wrap:wrap;gap:.4rem}.article-body[data-astro-cid-4sn4zg3r]{padding:2rem}.toc-sidebar[data-astro-cid-4sn4zg3r]{position:sticky;top:84px}.toc-box[data-astro-cid-4sn4zg3r]{padding:1.15rem;max-height:calc(100vh - 110px);overflow-y:auto}.toc-heading[data-astro-cid-4sn4zg3r]{font-size:.92rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-bottom:.65rem}.toc-list[data-astro-cid-4sn4zg3r]{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.28rem}.toc-depth-3[data-astro-cid-4sn4zg3r]{padding-left:.85rem}.toc-list[data-astro-cid-4sn4zg3r] a[data-astro-cid-4sn4zg3r]{display:block;padding:.24rem .5rem;border-radius:var(--radius-sm);font-size:.85rem;color:var(--text-muted);border-left:2px solid transparent}.toc-list[data-astro-cid-4sn4zg3r] a[data-astro-cid-4sn4zg3r]:hover,.toc-list[data-astro-cid-4sn4zg3r] a[data-astro-cid-4sn4zg3r].is-active{color:var(--accent);background:var(--accent-soft);border-left-color:var(--accent)}.mobile-toc[data-astro-cid-4sn4zg3r]{display:none;padding:.9rem 1.15rem}.mobile-toc[data-astro-cid-4sn4zg3r] summary[data-astro-cid-4sn4zg3r]{cursor:pointer;font-weight:600;color:var(--text-primary)}.mobile-toc[data-astro-cid-4sn4zg3r] .toc-list[data-astro-cid-4sn4zg3r]{margin-top:.75rem}.post-nav-card[data-astro-cid-4sn4zg3r]{display:flex;flex-direction:column;gap:.3rem;height:100%}.post-nav-right[data-astro-cid-4sn4zg3r]{text-align:right}.post-nav-label[data-astro-cid-4sn4zg3r]{font-size:.8rem;color:var(--text-muted)}.post-nav-title[data-astro-cid-4sn4zg3r]{font-weight:600;color:var(--text-primary);font-size:.96rem}@media(max-width:960px){.article-grid[data-astro-cid-4sn4zg3r].has-toc{grid-template-columns:minmax(0,1fr)}.toc-sidebar[data-astro-cid-4sn4zg3r]{display:none}.mobile-toc[data-astro-cid-4sn4zg3r]{display:block}}@media(max-width:640px){.article-body[data-astro-cid-4sn4zg3r]{padding:1.25rem}}
+</style></head> <body> <a class="skip-link" href="#main-content">跳到正文</a> <header class="site-header" data-astro-cid-3ef6ksr2> <div class="container header-inner" data-astro-cid-3ef6ksr2> <a href="/" class="brand-link" data-astro-cid-3ef6ksr2> <img src="/favicon.svg" alt="" class="brand-mark" width="28" height="28" data-astro-cid-3ef6ksr2> <span data-astro-cid-3ef6ksr2>Lieakks&#39; Zone</span> </a> <nav class="nav-links" aria-label="主导航" data-astro-cid-3ef6ksr2> <a href="/" class="nav-link" data-astro-cid-3ef6ksr2> 首页 </a><a href="/tools/" class="nav-link" data-astro-cid-3ef6ksr2> 工具箱 </a><a href="/projects/" class="nav-link" data-astro-cid-3ef6ksr2> 项目 </a><a href="/blog/" class="nav-link is-active" aria-current="page" data-astro-cid-3ef6ksr2> 文章 </a><a href="/now/" class="nav-link" data-astro-cid-3ef6ksr2> 近况 </a><a href="/about/" class="nav-link" data-astro-cid-3ef6ksr2> 关于 </a> </nav> <div class="header-actions" data-astro-cid-3ef6ksr2> <button id="open-search-btn" type="button" class="icon-btn" aria-label="全站搜索 (Ctrl+K)" title="全站搜索 (Ctrl+K)" data-astro-cid-3ef6ksr2> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <circle cx="11" cy="11" r="8" data-astro-cid-3ef6ksr2></circle> <path d="m21 21-4.3-4.3" data-astro-cid-3ef6ksr2></path> </svg> <span data-astro-cid-3ef6ksr2>搜索</span> <span class="kbd-hint" data-astro-cid-3ef6ksr2>⌘K</span> </button> <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="切换浅色/深色主题" title="切换浅色/深色主题" data-astro-cid-3ef6ksr2> <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <circle cx="12" cy="12" r="4" data-astro-cid-3ef6ksr2></circle> <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" data-astro-cid-3ef6ksr2></path> </svg> <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" data-astro-cid-3ef6ksr2></path> </svg> </button> <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-toggle" aria-label="展开菜单" aria-expanded="false" aria-controls="mobile-nav" data-astro-cid-3ef6ksr2> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <path d="M4 6h16M4 12h16M4 18h16" data-astro-cid-3ef6ksr2></path> </svg> </button> </div> </div> <div id="mobile-nav" class="mobile-nav" hidden data-astro-cid-3ef6ksr2> <nav class="mobile-nav-list" aria-label="移动端导航" data-astro-cid-3ef6ksr2> <a href="/" class="nav-link" data-astro-cid-3ef6ksr2> 首页 </a><a href="/tools/" class="nav-link" data-astro-cid-3ef6ksr2> 工具箱 </a><a href="/projects/" class="nav-link" data-astro-cid-3ef6ksr2> 项目 </a><a href="/blog/" class="nav-link is-active" data-astro-cid-3ef6ksr2> 文章 </a><a href="/now/" class="nav-link" data-astro-cid-3ef6ksr2> 近况 </a><a href="/about/" class="nav-link" data-astro-cid-3ef6ksr2> 关于 </a> </nav> </div> </header>  <script>
+  (() => {
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+      });
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileNav.hasAttribute('hidden');
+        if (isHidden) {
+          mobileNav.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileNav.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
+</script> <main id="main-content">  <section class="page-section post-page-wrap" data-astro-cid-4sn4zg3r> <div class="container article-grid has-toc" data-astro-cid-4sn4zg3r> <article class="article-main" data-astro-cid-4sn4zg3r> <header class="article-header card" data-astro-cid-4sn4zg3r> <nav class="breadcrumb" aria-label="面包屑导航" data-astro-cid-4sn4zg3r> <a href="/blog/" data-astro-cid-4sn4zg3r>文章</a> <span aria-hidden="true" data-astro-cid-4sn4zg3r>/</span> <a href="/blog/?category=%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0" data-astro-cid-4sn4zg3r> 技术笔记 </a> </nav> <h1 data-astro-cid-4sn4zg3r>Ubuntu 24.04 桌面美化与体验优化实战</h1> <div class="article-meta tabular" data-astro-cid-4sn4zg3r> <span data-astro-cid-4sn4zg3r>发布于 2026-04-18</span>  <span data-astro-cid-4sn4zg3r>·</span> <span data-astro-cid-4sn4zg3r>约 5 分钟阅读</span> </div> <div class="article-tags" data-astro-cid-4sn4zg3r> <a href="/blog/?tag=Linux" class="chip" data-astro-cid-4sn4zg3r>
+#Linux </a><a href="/blog/?tag=Ubuntu" class="chip" data-astro-cid-4sn4zg3r>
+#Ubuntu </a><a href="/blog/?tag=%E6%A1%8C%E9%9D%A2%E7%BE%8E%E5%8C%96" class="chip" data-astro-cid-4sn4zg3r>
+#桌面美化 </a><a href="/blog/?tag=Fcitx5" class="chip" data-astro-cid-4sn4zg3r>
+#Fcitx5 </a><a href="/blog/?tag=WhiteSur" class="chip" data-astro-cid-4sn4zg3r>
+#WhiteSur </a> </div> </header> <details class="mobile-toc card" data-astro-cid-4sn4zg3r> <summary data-astro-cid-4sn4zg3r>文章目录（18 节）</summary> <ul class="toc-list" data-astro-cid-4sn4zg3r> <li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#先做性能优化再折腾界面" data-astro-cid-4sn4zg3r>先做性能优化，再折腾界面</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#whitesur-mac-风格美化" data-astro-cid-4sn4zg3r>WhiteSur Mac 风格美化</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#安装基础工具" data-astro-cid-4sn4zg3r>安装基础工具</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#安装-whitesur-gtk-主题" data-astro-cid-4sn4zg3r>安装 WhiteSur GTK 主题</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#安装图标主题" data-astro-cid-4sn4zg3r>安装图标主题</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#安装壁纸" data-astro-cid-4sn4zg3r>安装壁纸</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#tweaks-设置" data-astro-cid-4sn4zg3r>Tweaks 设置</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#几个关键的-gnome-扩展" data-astro-cid-4sn4zg3r>几个关键的 GNOME 扩展</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#把窗口按钮移到左上角" data-astro-cid-4sn4zg3r>把窗口按钮移到左上角</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#踩过的几个坑" data-astro-cid-4sn4zg3r>踩过的几个坑</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#中文字体和编程字体" data-astro-cid-4sn4zg3r>中文字体和编程字体</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#fcitx5-输入法配置" data-astro-cid-4sn4zg3r>Fcitx5 输入法配置</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#安装" data-astro-cid-4sn4zg3r>安装</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#环境变量配置最关键的一步" data-astro-cid-4sn4zg3r>环境变量配置（最关键的一步）</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#验证" data-astro-cid-4sn4zg3r>验证</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#候选框位置不对的排查" data-astro-cid-4sn4zg3r>候选框位置不对的排查</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#快捷键" data-astro-cid-4sn4zg3r>快捷键</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#最后的效果" data-astro-cid-4sn4zg3r>最后的效果</a> </li> </ul> </details> <div class="card article-body prose" id="article-prose" data-astro-cid-4sn4zg3r> <p>之前一直用 Windows 做主力开发，后来慢慢切到 Ubuntu。系统装上之后第一感觉就是——能用，但离”好用”差了一截。默认界面说实话有点粗糙，中文输入法也折腾了好一阵子才搞定。这篇文章记录一下我把 Ubuntu 24.04 从”能用”变成”好用”的整个过程。</p>
+<h2 id="先做性能优化再折腾界面">先做性能优化，再折腾界面</h2>
+<p>在搞美化之前，先把系统底层理顺。不然界面再好看，用起来卡顿也是白搭。</p>
+<p>先降低 swappiness，避免内存还没怎么吃就开始用 swap，系统会突然变卡：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> sysctl</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> vm.swappiness=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">10</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">echo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "vm.swappiness=10"</span><span style="color:#D73A49;--shiki-dark:#F97583"> |</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> sudo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> tee</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -a</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> /etc/sysctl.conf</span></span></code></pre>
+<p>再看看开机启动了哪些服务，把不需要的精简掉：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">systemctl</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --type=service</span></span></code></pre>
+<p>顺便装几个常用的监控工具，后面排查问题用得上：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> apt</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> htop</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> iotop</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -y</span></span></code></pre>
+<p>有个教训分享一下：调优的时候一次只改一个变量，改完记一下做了什么。我之前一口气改了好几个参数，结果系统出问题，死活想不起来是哪个导致的，最后只能全部回滚重来。</p>
+<h2 id="whitesur-mac-风格美化">WhiteSur Mac 风格美化</h2>
+<p>选择 WhiteSur 主要是因为它的完成度比较高，安装起来也方便。</p>
+<h3 id="安装基础工具">安装基础工具</h3>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> apt</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> update</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> apt</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> gnome-tweaks</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> gnome-shell-extensions</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> gnome-shell-extension-manager</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -y</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> apt</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> sassc</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> libglib2.0-dev-bin</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -y</span></span></code></pre>
+<p>这里 <code>gnome-tweaks</code> 是后面调主题和字体必备的工具，<code>sassc</code> 是编译主题需要的。</p>
+<h3 id="安装-whitesur-gtk-主题">安装 WhiteSur GTK 主题</h3>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> clone</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> https://github.com/vinceliuice/WhiteSur-gtk-theme.git</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --depth=1</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> WhiteSur-gtk-theme</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">./install.sh</span></span></code></pre>
+<h3 id="安装图标主题">安装图标主题</h3>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ..</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> clone</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> https://github.com/vinceliuice/WhiteSur-icon-theme.git</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --depth=1</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> WhiteSur-icon-theme</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">./install.sh</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -a</span></span></code></pre>
+<h3 id="安装壁纸">安装壁纸</h3>
+<p>这一步有个小坑——仓库名是 <code>Whitesur-wallpapers</code>（复数），但安装脚本叫 <code>install-wallpapers.sh</code>。我第一次找的时候找了好半天：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ..</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> clone</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> https://github.com/vinceliuice/WhiteSur-wallpapers.git</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --depth=1</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> WhiteSur-wallpapers</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">./install-wallpapers.sh</span></span></code></pre>
+<h3 id="tweaks-设置">Tweaks 设置</h3>
+<p>装完之后打开 Tweaks（优化）→ 外观，把主题都选上：</p>
+<table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>我用的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applications</td>
+<td>WhiteSur-dark</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>需要装 User Themes 扩展后才能选</td>
+</tr>
+<tr>
+<td>Icons</td>
+<td>WhiteSur</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>WhiteSur-cursors</td>
+</tr>
+<tr>
+<td>界面字体</td>
+<td>Noto Sans CJK</td>
+</tr>
+<tr>
+<td>等宽字体</td>
+<td>Fira Code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="几个关键的-gnome-扩展">几个关键的 GNOME 扩展</h3>
+<p>通过 Extension Manager 装这几个：</p>
+<ul>
+<li><strong>User Themes</strong>：不装这个，Shell 主题选项是灰色的</li>
+<li><strong>Dash to Dock</strong>：把 Dock 移到底部，加上半透明和圆角</li>
+<li><strong>Blur My Shell</strong>：顶栏和概览的毛玻璃效果，装上之后观感提升很明显</li>
+</ul>
+<h3 id="把窗口按钮移到左上角">把窗口按钮移到左上角</h3>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">gsettings</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> set</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> org.gnome.desktop.wm.preferences</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> button-layout</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'close,minimize,maximize:'</span></span></code></pre>
+<p>这样就变成 Mac 那种”红黄绿”按钮布局了。</p>
+<h3 id="踩过的几个坑">踩过的几个坑</h3>
+<p><strong>VS Code 的窗口按钮还是在右上角。</strong> 一开始以为是主题没生效，后来发现 VS Code 默认用自定义标题栏，不走系统的。去设置里搜 <code>window.titleBarStyle</code>，改成 <code>native</code> 就好了。</p>
+<p><strong>Snap 应用不跟随主题。</strong> 这个比较头疼，Snap 的沙箱机制导致它读不到系统主题。我的解决办法是尽量用 .deb 或者 Flatpak 版本，能避免不少兼容问题。</p>
+<p><strong>Telegram 样式没法统一。</strong> Telegram Desktop 是 Qt 应用，不走 GTK 主题体系，所以它长什么样和系统没关系。这个暂时没什么好办法，只能接受差异。</p>
+<h2 id="中文字体和编程字体">中文字体和编程字体</h2>
+<p>Ubuntu 自带的字体说实话不太好看，尤其代码编辑的时候。推荐装一下编程字体：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> apt</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fonts-firacode</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fonts-jetbrains-mono</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -y</span></span></code></pre>
+<p>如果 apt 源里没有的话，也可以手动装：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">mkdir</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -p</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ~/.local/share/fonts</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D"># 把 .ttf 文件拷到上面这个目录</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">fc-cache</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -f</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -v</span></span></code></pre>
+<h2 id="fcitx5-输入法配置">Fcitx5 输入法配置</h2>
+<p>这个应该是整个配置过程中最麻烦的一步。Ubuntu 自带的 IBus 中文体验不太好，换成 Fcitx5 会好很多。</p>
+<h3 id="安装">安装</h3>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> apt</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fcitx5</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fcitx5-chinese-addons</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fcitx5-config-qt</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fcitx5-frontend-gtk3</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -y</span></span></code></pre>
+<h3 id="环境变量配置最关键的一步">环境变量配置（最关键的一步）</h3>
+<p>环境变量配不对的话，候选框位置会飘到屏幕左上角，或者干脆不显示候选框。我在这上面折腾了好久。</p>
+<p>编辑 <code>~/.pam_environment</code>：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>GTK_IM_MODULE DEFAULT=fcitx</span></span>
+<span class="line"><span>QT_IM_MODULE  DEFAULT=fcitx</span></span>
+<span class="line"><span>XMODIFIERS    DEFAULT=@im=fcitx</span></span></code></pre>
+<p>编辑 <code>~/.xprofile</code>：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> GTK_IM_MODULE</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">fcitx</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> QT_IM_MODULE</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">fcitx</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> XMODIFIERS</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">@im</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">fcitx</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [ </span><span style="color:#D73A49;--shiki-dark:#F97583">-x</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "$(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">command</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -v</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> fcitx5)"</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ]; </span><span style="color:#D73A49;--shiki-dark:#F97583">then</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    fcitx5</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -d</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">fi</span></span></code></pre>
+<h3 id="验证">验证</h3>
+<p>改完之后一定要<strong>完整注销再重新登录</strong>，不然不生效。登录后用这几个命令确认一下：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">echo</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> $XDG_SESSION_TYPE    </span><span style="color:#6A737D;--shiki-dark:#6A737D"># 应该输出 wayland</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">echo</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> $GTK_IM_MODULE       </span><span style="color:#6A737D;--shiki-dark:#6A737D"># 应该输出 fcitx</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">echo</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> $QT_IM_MODULE        </span><span style="color:#6A737D;--shiki-dark:#6A737D"># 应该输出 fcitx</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">echo</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> $XMODIFIERS          </span><span style="color:#6A737D;--shiki-dark:#6A737D"># 应该输出 @im=fcitx</span></span></code></pre>
+<h3 id="候选框位置不对的排查">候选框位置不对的排查</h3>
+<p>如果候选框飘到左上角，可以试试这几个：</p>
+<ol>
+<li>确认 <code>fcitx5-frontend-wayland</code> 装了</li>
+<li>在 fcitx5-configtool 里启用”跟随光标”</li>
+<li>临时把主题切回默认，排除是皮肤兼容性问题</li>
+<li>Wayland 下部分 Snap 应用的候选框偏移是个已知限制，目前没什么好办法</li>
+</ol>
+<h2 id="快捷键">快捷键</h2>
+<p>我个人不太建议大规模改快捷键。原因有几个：一是容易和 VS Code、终端这些开发工具的快捷键冲突；二是改了之后容易忘；三是 Ctrl+C/V 这种操作在 Linux 生态里根深蒂固，改了反而不适应。</p>
+<p>加几个最常用的就够了：</p>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Super+T</td>
+<td>gnome-terminal</td>
+<td>快速打开终端</td>
+</tr>
+<tr>
+<td>Super+E</td>
+<td>code</td>
+<td>快速打开 VS Code</td>
+</tr>
+<tr>
+<td>Super+F</td>
+<td>nautilus</td>
+<td>快速打开文件管理器</td>
+</tr>
+</tbody>
+</table>
+<p>输入法切换设成 Ctrl+Space 就行，别和系统快捷键冲突。</p>
+<h2 id="最后的效果">最后的效果</h2>
+<p><img src="/images/posts/ubuntu-24-desktop-optimization/ubuntu-mac-desktop.webp" alt="Ubuntu 24.04 Mac 风格桌面优化效果"></p>
+<p>整体下来，外观已经比较接近 macOS 了，但操作逻辑还是 Linux 那一套，用着顺手。总结一下几个容易踩坑的地方：</p>
+<ul>
+<li>Snap 应用的主题兼容性确实差，能用 .deb 就用 .deb</li>
+<li>Fcitx5 的环境变量一定要配对，否则候选框位置会很痛苦</li>
+<li>Qt 应用（比如 Telegram）不走 GTK 主题，接受就好</li>
+<li>调优一次只改一个变量，不然出问题很难排查</li>
+</ul> </div> <nav class="post-nav grid-2" aria-label="上下篇导航" data-astro-cid-4sn4zg3r> <div data-astro-cid-4sn4zg3r>  </div> <div data-astro-cid-4sn4zg3r> <a href="/blog/playwright-installation-guide/" class="card card-interactive post-nav-card post-nav-right" data-astro-cid-4sn4zg3r> <span class="post-nav-label" data-astro-cid-4sn4zg3r>较早一篇 →</span> <span class="post-nav-title" data-astro-cid-4sn4zg3r>Playwright 安装与实战踩坑记录</span> </a> </div> </nav> </article> <aside class="toc-sidebar" aria-label="文章目录" data-astro-cid-4sn4zg3r> <div class="card toc-box" data-astro-cid-4sn4zg3r> <h2 class="toc-heading" data-astro-cid-4sn4zg3r>目录</h2> <ul class="toc-list" id="desktop-toc-list" data-astro-cid-4sn4zg3r> <li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#先做性能优化再折腾界面" class="toc-link" data-slug="先做性能优化再折腾界面" data-astro-cid-4sn4zg3r> 先做性能优化，再折腾界面 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#whitesur-mac-风格美化" class="toc-link" data-slug="whitesur-mac-风格美化" data-astro-cid-4sn4zg3r> WhiteSur Mac 风格美化 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#安装基础工具" class="toc-link" data-slug="安装基础工具" data-astro-cid-4sn4zg3r> 安装基础工具 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#安装-whitesur-gtk-主题" class="toc-link" data-slug="安装-whitesur-gtk-主题" data-astro-cid-4sn4zg3r> 安装 WhiteSur GTK 主题 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#安装图标主题" class="toc-link" data-slug="安装图标主题" data-astro-cid-4sn4zg3r> 安装图标主题 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#安装壁纸" class="toc-link" data-slug="安装壁纸" data-astro-cid-4sn4zg3r> 安装壁纸 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#tweaks-设置" class="toc-link" data-slug="tweaks-设置" data-astro-cid-4sn4zg3r> Tweaks 设置 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#几个关键的-gnome-扩展" class="toc-link" data-slug="几个关键的-gnome-扩展" data-astro-cid-4sn4zg3r> 几个关键的 GNOME 扩展 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#把窗口按钮移到左上角" class="toc-link" data-slug="把窗口按钮移到左上角" data-astro-cid-4sn4zg3r> 把窗口按钮移到左上角 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#踩过的几个坑" class="toc-link" data-slug="踩过的几个坑" data-astro-cid-4sn4zg3r> 踩过的几个坑 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#中文字体和编程字体" class="toc-link" data-slug="中文字体和编程字体" data-astro-cid-4sn4zg3r> 中文字体和编程字体 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#fcitx5-输入法配置" class="toc-link" data-slug="fcitx5-输入法配置" data-astro-cid-4sn4zg3r> Fcitx5 输入法配置 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#安装" class="toc-link" data-slug="安装" data-astro-cid-4sn4zg3r> 安装 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#环境变量配置最关键的一步" class="toc-link" data-slug="环境变量配置最关键的一步" data-astro-cid-4sn4zg3r> 环境变量配置（最关键的一步） </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#验证" class="toc-link" data-slug="验证" data-astro-cid-4sn4zg3r> 验证 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#候选框位置不对的排查" class="toc-link" data-slug="候选框位置不对的排查" data-astro-cid-4sn4zg3r> 候选框位置不对的排查 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#快捷键" class="toc-link" data-slug="快捷键" data-astro-cid-4sn4zg3r> 快捷键 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#最后的效果" class="toc-link" data-slug="最后的效果" data-astro-cid-4sn4zg3r> 最后的效果 </a> </li> </ul> </div> </aside> </div> </section>  </main> <footer class="site-footer"> <div class="container footer-inner"> <div> <span>© 2023–2026 Lieakks</span> <span aria-hidden="true"> · </span> <span>Keep moving</span> </div> <div class="footer-links"> <a href="/tools/">工具箱</a> <a href="/projects/">项目</a> <a href="/blog/">文章</a> <a href="/now/">近况</a> <a href="/rss.xml">RSS</a> <a href="/sitemap-index.xml">Sitemap</a> <a href="https://github.com/Lieakks" target="_blank" rel="noopener noreferrer">GitHub</a> </div> </div> </footer> <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden> <div class="search-dialog"> <div class="search-input-row"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="8"></circle> <path d="m21 21-4.3-4.3"></path> </svg> <label id="search-modal-title" for="search-input" class="skip-link">全站搜索</label> <input id="search-input" type="search" placeholder="搜索文章、工程计算、图片压缩或开源项目…" autocomplete="off" spellcheck="false"> <button id="close-search-btn" type="button" class="btn btn-sm">ESC</button> </div> <div id="search-results" class="search-results"> <div class="search-empty">输入关键词开始搜索（例如：Ubuntu、螺纹、Playwright、dsh-plugins）</div> </div> <div class="search-footer"> <span>支持 ↑ / ↓ 选择，Enter 打开</span> <span id="search-count">全站离线索引</span> </div> </div> </div> <script>
+  (() => {
+    const modal = document.getElementById('search-modal');
+    const openBtn = document.getElementById('open-search-btn');
+    const closeBtn = document.getElementById('close-search-btn');
+    const input = document.getElementById('search-input');
+    const resultsEl = document.getElementById('search-results');
+    const countEl = document.getElementById('search-count');
+
+    if (!modal || !input || !resultsEl || !countEl) return;
+
+    let indexData = null;
+    let selectedIdx = -1;
+    let currentMatches = [];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function ensureIndex() {
+      if (indexData) return indexData;
+      try {
+        const res = await fetch('/search-index.json');
+        indexData = await res.json();
+        countEl.textContent = `已索引 ${indexData.length} 项内容`;
+      } catch {
+        indexData = [];
+        countEl.textContent = '索引加载失败';
+      }
+      return indexData;
+    }
+
+    function scoreItem(item, terms) {
+      const title = (item.title || '').toLowerCase();
+      const desc = (item.description || '').toLowerCase();
+      const tags = (item.tags || []).join(' ').toLowerCase();
+      const body = (item.content || '').toLowerCase();
+      let score = 0;
+
+      for (const term of terms) {
+        let hit = false;
+        if (title.includes(term)) {
+          score += 12;
+          hit = true;
+        }
+        if (tags.includes(term)) {
+          score += 8;
+          hit = true;
+        }
+        if (desc.includes(term)) {
+          score += 5;
+          hit = true;
+        }
+        if (body.includes(term)) {
+          score += 2;
+          hit = true;
+        }
+        if (!hit) return 0;
+      }
+      return score;
+    }
+
+    function renderResults(query) {
+      if (!indexData) return;
+      const trimmed = query.trim().toLowerCase();
+      if (!trimmed) {
+        currentMatches = indexData.slice(0, 8);
+        selectedIdx = currentMatches.length > 0 ? 0 : -1;
+        countEl.textContent = `推荐入口 · 共 ${indexData.length} 项`;
+      } else {
+        const terms = trimmed.split(/\s+/).filter(Boolean);
+        currentMatches = indexData
+          .map((item) => ({ item, score: scoreItem(item, terms) }))
+          .filter((entry) => entry.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 12)
+          .map((entry) => entry.item);
+        selectedIdx = currentMatches.length > 0 ? 0 : -1;
+        countEl.textContent = `找到 ${currentMatches.length} 条结果`;
+      }
+
+      if (currentMatches.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">没有找到匹配 “${escapeHtml(query)}” 的内容</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = currentMatches
+        .map((item, idx) => {
+          const activeClass = idx === selectedIdx ? ' is-selected' : '';
+          return `
+            <a class="search-item${activeClass}" href="${escapeHtml(item.url)}" data-idx="${idx}">
+              <div class="search-item-head">
+                <span class="search-item-title">${escapeHtml(item.title)}</span>
+                <span class="chip chip-accent">${escapeHtml(item.type)}</span>
+              </div>
+              <div class="search-item-desc">${escapeHtml(item.description)}</div>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
+    function updateSelection(nextIdx) {
+      const items = resultsEl.querySelectorAll('.search-item');
+      if (items.length === 0) return;
+      selectedIdx = (nextIdx + items.length) % items.length;
+      items.forEach((el, i) => {
+        el.classList.toggle('is-selected', i === selectedIdx);
+        if (i === selectedIdx) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function openModal() {
+      modal.removeAttribute('hidden');
+      input.focus();
+      await ensureIndex();
+      renderResults(input.value);
+    }
+
+    function closeModal() {
+      modal.setAttribute('hidden', '');
+    }
+
+    if (openBtn) {
+      openBtn.addEventListener('click', openModal);
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeModal);
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    input.addEventListener('input', () => {
+      renderResults(input.value);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        updateSelection(selectedIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        updateSelection(selectedIdx - 1);
+      } else if (e.key === 'Enter' && selectedIdx >= 0 && currentMatches[selectedIdx]) {
+        e.preventDefault();
+        window.location.href = currentMatches[selectedIdx].url;
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.hasAttribute('hidden')) {
+          openModal();
+        } else {
+          closeModal();
+        }
+      } else if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+        closeModal();
+      }
+    });
+  })();
+</script> </body></html>  <script>
+  (() => {
+    const prose = document.getElementById('article-prose');
+    if (prose) {
+      prose.querySelectorAll('pre').forEach((pre) => {
+        if (pre.parentElement && pre.parentElement.classList.contains('code-block-wrap')) {
+          return;
+        }
+        const wrap = document.createElement('div');
+        wrap.className = 'code-block-wrap';
+        pre.parentNode?.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-code-btn';
+        btn.textContent = '复制';
+        btn.setAttribute('aria-label', '复制代码块内容');
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code');
+          const text = code ? code.innerText : pre.innerText;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = '已复制';
+            btn.classList.add('is-copied');
+            setTimeout(() => {
+              btn.textContent = '复制';
+              btn.classList.remove('is-copied');
+            }, 2000);
+          } catch {
+            btn.textContent = '复制失败';
+            setTimeout(() => {
+              btn.textContent = '复制';
+            }, 1500);
+          }
+        });
+        wrap.appendChild(btn);
+      });
+
+      prose.querySelectorAll('table').forEach((table) => {
+        if (table.parentElement && table.parentElement.classList.contains('table-scroll')) {
+          return;
+        }
+        const scrollWrap = document.createElement('div');
+        scrollWrap.className = 'table-scroll';
+        table.parentNode?.insertBefore(scrollWrap, table);
+        scrollWrap.appendChild(table);
+      });
+    }
+
+    const tocLinks = Array.from(document.querySelectorAll('#desktop-toc-list .toc-link'));
+    if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+      const headings = tocLinks
+        .map((link) => {
+          const slug = link.getAttribute('data-slug');
+          return slug ? document.getElementById(slug) : null;
+        })
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              tocLinks.forEach((l) =>
+                l.classList.toggle('is-active', l.getAttribute('data-slug') === id)
+              );
+              break;
+            }
+          }
+        },
+        { rootMargin: '-88px 0px -70% 0px', threshold: 0.1 }
+      );
+
+      headings.forEach((h) => observer.observe(h));
+    }
+  })();
+</script>

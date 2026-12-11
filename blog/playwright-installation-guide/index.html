@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Playwright 安装与实战踩坑记录 | Lieakks&#39; Zone</title><meta name="description" content="记录 Playwright 在 Ubuntu 上的安装与依赖踩坑，以及面向公开站点、半结构化页面（结合 REST API）与反爬站点的抓取实测经验。"><meta name="theme-color" content="#0d9488"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://lieakks.com/blog/playwright-installation-guide/"><link rel="alternate" type="application/rss+xml" title="Lieakks' Zone RSS" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Playwright 安装与实战踩坑记录 | Lieakks' Zone"><meta property="og:description" content="记录 Playwright 在 Ubuntu 上的安装与依赖踩坑，以及面向公开站点、半结构化页面（结合 REST API）与反爬站点的抓取实测经验。"><meta property="og:url" content="https://lieakks.com/blog/playwright-installation-guide/"><meta property="og:site_name" content="Lieakks' Zone"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : prefersDark
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/about.BWtGjIZj.css">
+<style>.article-grid[data-astro-cid-4sn4zg3r]{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}.article-grid[data-astro-cid-4sn4zg3r].has-toc{grid-template-columns:minmax(0,1fr) 250px}.article-main[data-astro-cid-4sn4zg3r]{min-width:0;display:flex;flex-direction:column;gap:1.25rem}.article-header[data-astro-cid-4sn4zg3r] h1[data-astro-cid-4sn4zg3r]{font-size:clamp(1.6rem,3vw,2.15rem);margin:.65rem 0 .75rem}.breadcrumb[data-astro-cid-4sn4zg3r]{display:flex;align-items:center;gap:.45rem;font-size:.86rem;color:var(--text-muted)}.article-meta[data-astro-cid-4sn4zg3r]{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.86rem;color:var(--text-muted);margin-bottom:.9rem}.article-tags[data-astro-cid-4sn4zg3r]{display:flex;flex-wrap:wrap;gap:.4rem}.article-body[data-astro-cid-4sn4zg3r]{padding:2rem}.toc-sidebar[data-astro-cid-4sn4zg3r]{position:sticky;top:84px}.toc-box[data-astro-cid-4sn4zg3r]{padding:1.15rem;max-height:calc(100vh - 110px);overflow-y:auto}.toc-heading[data-astro-cid-4sn4zg3r]{font-size:.92rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-bottom:.65rem}.toc-list[data-astro-cid-4sn4zg3r]{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.28rem}.toc-depth-3[data-astro-cid-4sn4zg3r]{padding-left:.85rem}.toc-list[data-astro-cid-4sn4zg3r] a[data-astro-cid-4sn4zg3r]{display:block;padding:.24rem .5rem;border-radius:var(--radius-sm);font-size:.85rem;color:var(--text-muted);border-left:2px solid transparent}.toc-list[data-astro-cid-4sn4zg3r] a[data-astro-cid-4sn4zg3r]:hover,.toc-list[data-astro-cid-4sn4zg3r] a[data-astro-cid-4sn4zg3r].is-active{color:var(--accent);background:var(--accent-soft);border-left-color:var(--accent)}.mobile-toc[data-astro-cid-4sn4zg3r]{display:none;padding:.9rem 1.15rem}.mobile-toc[data-astro-cid-4sn4zg3r] summary[data-astro-cid-4sn4zg3r]{cursor:pointer;font-weight:600;color:var(--text-primary)}.mobile-toc[data-astro-cid-4sn4zg3r] .toc-list[data-astro-cid-4sn4zg3r]{margin-top:.75rem}.post-nav-card[data-astro-cid-4sn4zg3r]{display:flex;flex-direction:column;gap:.3rem;height:100%}.post-nav-right[data-astro-cid-4sn4zg3r]{text-align:right}.post-nav-label[data-astro-cid-4sn4zg3r]{font-size:.8rem;color:var(--text-muted)}.post-nav-title[data-astro-cid-4sn4zg3r]{font-weight:600;color:var(--text-primary);font-size:.96rem}@media(max-width:960px){.article-grid[data-astro-cid-4sn4zg3r].has-toc{grid-template-columns:minmax(0,1fr)}.toc-sidebar[data-astro-cid-4sn4zg3r]{display:none}.mobile-toc[data-astro-cid-4sn4zg3r]{display:block}}@media(max-width:640px){.article-body[data-astro-cid-4sn4zg3r]{padding:1.25rem}}
+</style></head> <body> <a class="skip-link" href="#main-content">跳到正文</a> <header class="site-header" data-astro-cid-3ef6ksr2> <div class="container header-inner" data-astro-cid-3ef6ksr2> <a href="/" class="brand-link" data-astro-cid-3ef6ksr2> <img src="/favicon.svg" alt="" class="brand-mark" width="28" height="28" data-astro-cid-3ef6ksr2> <span data-astro-cid-3ef6ksr2>Lieakks&#39; Zone</span> </a> <nav class="nav-links" aria-label="主导航" data-astro-cid-3ef6ksr2> <a href="/" class="nav-link" data-astro-cid-3ef6ksr2> 首页 </a><a href="/tools/" class="nav-link" data-astro-cid-3ef6ksr2> 工具箱 </a><a href="/projects/" class="nav-link" data-astro-cid-3ef6ksr2> 项目 </a><a href="/blog/" class="nav-link is-active" aria-current="page" data-astro-cid-3ef6ksr2> 文章 </a><a href="/now/" class="nav-link" data-astro-cid-3ef6ksr2> 近况 </a><a href="/about/" class="nav-link" data-astro-cid-3ef6ksr2> 关于 </a> </nav> <div class="header-actions" data-astro-cid-3ef6ksr2> <button id="open-search-btn" type="button" class="icon-btn" aria-label="全站搜索 (Ctrl+K)" title="全站搜索 (Ctrl+K)" data-astro-cid-3ef6ksr2> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <circle cx="11" cy="11" r="8" data-astro-cid-3ef6ksr2></circle> <path d="m21 21-4.3-4.3" data-astro-cid-3ef6ksr2></path> </svg> <span data-astro-cid-3ef6ksr2>搜索</span> <span class="kbd-hint" data-astro-cid-3ef6ksr2>⌘K</span> </button> <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="切换浅色/深色主题" title="切换浅色/深色主题" data-astro-cid-3ef6ksr2> <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <circle cx="12" cy="12" r="4" data-astro-cid-3ef6ksr2></circle> <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" data-astro-cid-3ef6ksr2></path> </svg> <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" data-astro-cid-3ef6ksr2></path> </svg> </button> <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-toggle" aria-label="展开菜单" aria-expanded="false" aria-controls="mobile-nav" data-astro-cid-3ef6ksr2> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <path d="M4 6h16M4 12h16M4 18h16" data-astro-cid-3ef6ksr2></path> </svg> </button> </div> </div> <div id="mobile-nav" class="mobile-nav" hidden data-astro-cid-3ef6ksr2> <nav class="mobile-nav-list" aria-label="移动端导航" data-astro-cid-3ef6ksr2> <a href="/" class="nav-link" data-astro-cid-3ef6ksr2> 首页 </a><a href="/tools/" class="nav-link" data-astro-cid-3ef6ksr2> 工具箱 </a><a href="/projects/" class="nav-link" data-astro-cid-3ef6ksr2> 项目 </a><a href="/blog/" class="nav-link is-active" data-astro-cid-3ef6ksr2> 文章 </a><a href="/now/" class="nav-link" data-astro-cid-3ef6ksr2> 近况 </a><a href="/about/" class="nav-link" data-astro-cid-3ef6ksr2> 关于 </a> </nav> </div> </header>  <script>
+  (() => {
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+      });
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileNav.hasAttribute('hidden');
+        if (isHidden) {
+          mobileNav.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileNav.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
+</script> <main id="main-content">  <section class="page-section post-page-wrap" data-astro-cid-4sn4zg3r> <div class="container article-grid has-toc" data-astro-cid-4sn4zg3r> <article class="article-main" data-astro-cid-4sn4zg3r> <header class="article-header card" data-astro-cid-4sn4zg3r> <nav class="breadcrumb" aria-label="面包屑导航" data-astro-cid-4sn4zg3r> <a href="/blog/" data-astro-cid-4sn4zg3r>文章</a> <span aria-hidden="true" data-astro-cid-4sn4zg3r>/</span> <a href="/blog/?category=%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0" data-astro-cid-4sn4zg3r> 技术笔记 </a> </nav> <h1 data-astro-cid-4sn4zg3r>Playwright 安装与实战踩坑记录</h1> <div class="article-meta tabular" data-astro-cid-4sn4zg3r> <span data-astro-cid-4sn4zg3r>发布于 2026-04-14</span>  <span data-astro-cid-4sn4zg3r>·</span> <span data-astro-cid-4sn4zg3r>约 3 分钟阅读</span> </div> <div class="article-tags" data-astro-cid-4sn4zg3r> <a href="/blog/?tag=Playwright" class="chip" data-astro-cid-4sn4zg3r>
+#Playwright </a><a href="/blog/?tag=%E8%87%AA%E5%8A%A8%E5%8C%96" class="chip" data-astro-cid-4sn4zg3r>
+#自动化 </a><a href="/blog/?tag=Node.js" class="chip" data-astro-cid-4sn4zg3r>
+#Node.js </a><a href="/blog/?tag=%E7%88%AC%E8%99%AB" class="chip" data-astro-cid-4sn4zg3r>
+#爬虫 </a><a href="/blog/?tag=%E7%BB%8F%E9%AA%8C" class="chip" data-astro-cid-4sn4zg3r>
+#经验 </a> </div> </header> <details class="mobile-toc card" data-astro-cid-4sn4zg3r> <summary data-astro-cid-4sn4zg3r>文章目录（8 节）</summary> <ul class="toc-list" data-astro-cid-4sn4zg3r> <li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#安装" data-astro-cid-4sn4zg3r>安装</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#最小可运行测试" data-astro-cid-4sn4zg3r>最小可运行测试</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#实际抓取测试" data-astro-cid-4sn4zg3r>实际抓取测试</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#公开信息站点直接上" data-astro-cid-4sn4zg3r>公开信息站点——直接上</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#半结构化站点playwright--api-混合用" data-astro-cid-4sn4zg3r>半结构化站点——Playwright + API 混合用</a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#反爬强的站点别硬来" data-astro-cid-4sn4zg3r>反爬强的站点——别硬来</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#定时执行" data-astro-cid-4sn4zg3r>定时执行</a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#小结" data-astro-cid-4sn4zg3r>小结</a> </li> </ul> </details> <div class="card article-body prose" id="article-prose" data-astro-cid-4sn4zg3r> <p>最近想做一些网页自动化抓取的工作，选来选去最后用了 Playwright。安装过程整体还算顺利，但也踩了几个坑，记录一下。</p>
+<h2 id="安装">安装</h2>
+<p>前提是你得有 Node.js（v18+ 就行）和 npm，这两个不展开了。</p>
+<p>Playwright 可以全局装也可以项目本地装。我个人建议两个都装——全局装方便在命令行直接跑命令，项目本地装保证代码里 <code>require('playwright')</code> 能找到模块：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D"># 全局</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> i</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -g</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> playwright</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D"># 项目内</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -D</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> playwright</span></span></code></pre>
+<p>然后装浏览器内核：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">playwright</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span></span></code></pre>
+<p>在 Ubuntu 上的话，推荐加上 <code>--with-deps</code> 一起把系统依赖也装了：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">playwright</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --with-deps</span></span></code></pre>
+<p>这里有个坑：如果你的环境没有 sudo 权限（比如某些自动化服务器），<code>--with-deps</code> 会卡住，因为它需要 sudo 装系统库。我的解决办法是先跑 <code>playwright install</code>（不需要 sudo），然后单独用 <code>sudo npx playwright install-deps</code> 装系统依赖。</p>
+<p>装完可以用这个命令确认一下：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">playwright</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --list</span></span></code></pre>
+<p>看到 chromium、firefox、webkit、ffmpeg 这几个就说明没问题了。</p>
+<h2 id="最小可运行测试">最小可运行测试</h2>
+<p>装完之后先跑个最简单的例子，确认环境没问题：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="javascript"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">chromium</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> require</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'playwright'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#D73A49;--shiki-dark:#F97583">async</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> browser</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> chromium.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">launch</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> page</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> browser.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">newPage</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> page.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">goto</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'https://example.com'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> title</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> page.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">title</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  console.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">log</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'页面标题：'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, title);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> browser.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">close</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">})();</span></span></code></pre>
+<p>保存成 <code>test-playwright.js</code>，然后 <code>node test-playwright.js</code>。如果输出 <code>页面标题： Example Domain</code> 并且没有报错，就说明环境 OK 了。</p>
+<p>第一次跑的时候如果遇到 <code>Executable not found</code> 之类的错误，一般是浏览器内核没装好，重新跑一下 <code>playwright install</code> 就行。</p>
+<h2 id="实际抓取测试">实际抓取测试</h2>
+<p>环境通了之后，试了几个不同类型的站点，结果差异挺大的。</p>
+<h3 id="公开信息站点直接上">公开信息站点——直接上</h3>
+<p>Hacker News 首页作为测试目标，反爬为零，直接写选择器就行：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="javascript"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">chromium</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> require</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'playwright'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#D73A49;--shiki-dark:#F97583">async</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> browser</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> chromium.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">launch</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> page</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> browser.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">newPage</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> page.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">goto</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'https://news.ycombinator.com'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> titles</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> page.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">$$eval</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'.titleline > a'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">links</span><span style="color:#D73A49;--shiki-dark:#F97583"> =></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    links.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">slice</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">10</span><span style="color:#24292E;--shiki-dark:#E1E4E8">).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">map</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">a</span><span style="color:#D73A49;--shiki-dark:#F97583"> =></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> a.innerText)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  console.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">log</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(titles.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">join</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'</span><span style="color:#005CC5;--shiki-dark:#79B8FF">\n</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> browser.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">close</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">})();</span></span></code></pre>
+<p>跑一下就能输出前十条新闻标题，没什么问题。</p>
+<h3 id="半结构化站点playwright--api-混合用">半结构化站点——Playwright + API 混合用</h3>
+<p>试了 GitHub Trending，这个稍微复杂一点。Trending 页面本身结构不太规整，只靠 Playwright 拿到的信息有限。我的做法是用 Playwright 抓项目列表（名称、描述、语言、今日新增 stars），然后调用 GitHub REST API 补全 Topics 和详细描述。</p>
+<p>如果 API 被限流了，就回退到 Playwright 单独访问仓库首页提取 README 第一段。这样混合用效果还不错，最后能出一份包含十个项目的 Markdown 简报。</p>
+<h3 id="反爬强的站点别硬来">反爬强的站点——别硬来</h3>
+<p>也试了一些反爬比较狠的站，结论是 Playwright 不是万能钥匙：</p>
+<ul>
+<li><strong>电商评价页</strong>：不建议搞，涉及用户隐私和平台条款</li>
+<li><strong>企业招聘站</strong>：搜索页直接返回 404，企业级反爬不是闹着玩的</li>
+<li><strong>Cloudflare 防护的站</strong>：直接进 “Attention Required” 验证页，普通 headless 浏览器过不了</li>
+</ul>
+<p>遇到这些情况还是换思路吧，看看有没有 RSS、官方 API 或者数据导出之类的正规渠道。</p>
+<h2 id="定时执行">定时执行</h2>
+<p>抓取脚本写完之后，可以用 cron 定期跑。比如每周六早上抓一次 GitHub Trending：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">openclaw</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> cron</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --name</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "github-trending-weekly"</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  --schedule</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "0 9 * * 6"</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  --command</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "node /your/project/github-trending.js"</span></span></code></pre>
+<h2 id="小结">小结</h2>
+<p>这次折腾下来有几个体会：</p>
+<ul>
+<li><code>install-deps</code> 需要 sudo，没权限的话就分开装</li>
+<li>公开站点 Playwright 直接上，反爬强的别硬来</li>
+<li>Playwright 做页面渲染抓取，REST API 拿结构化数据，两者互补效果最好</li>
+</ul> </div> <nav class="post-nav grid-2" aria-label="上下篇导航" data-astro-cid-4sn4zg3r> <div data-astro-cid-4sn4zg3r> <a href="/blog/ubuntu-24-desktop-optimization/" class="card card-interactive post-nav-card" data-astro-cid-4sn4zg3r> <span class="post-nav-label" data-astro-cid-4sn4zg3r>← 较新一篇</span> <span class="post-nav-title" data-astro-cid-4sn4zg3r>Ubuntu 24.04 桌面美化与体验优化实战</span> </a> </div> <div data-astro-cid-4sn4zg3r> <a href="/blog/obsidian-to-hexo-publish-manual-git/" class="card card-interactive post-nav-card post-nav-right" data-astro-cid-4sn4zg3r> <span class="post-nav-label" data-astro-cid-4sn4zg3r>较早一篇 →</span> <span class="post-nav-title" data-astro-cid-4sn4zg3r>从 Obsidian 直写 Hexo（软链接 + 手动 git push）</span> </a> </div> </nav> </article> <aside class="toc-sidebar" aria-label="文章目录" data-astro-cid-4sn4zg3r> <div class="card toc-box" data-astro-cid-4sn4zg3r> <h2 class="toc-heading" data-astro-cid-4sn4zg3r>目录</h2> <ul class="toc-list" id="desktop-toc-list" data-astro-cid-4sn4zg3r> <li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#安装" class="toc-link" data-slug="安装" data-astro-cid-4sn4zg3r> 安装 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#最小可运行测试" class="toc-link" data-slug="最小可运行测试" data-astro-cid-4sn4zg3r> 最小可运行测试 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#实际抓取测试" class="toc-link" data-slug="实际抓取测试" data-astro-cid-4sn4zg3r> 实际抓取测试 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#公开信息站点直接上" class="toc-link" data-slug="公开信息站点直接上" data-astro-cid-4sn4zg3r> 公开信息站点——直接上 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#半结构化站点playwright--api-混合用" class="toc-link" data-slug="半结构化站点playwright--api-混合用" data-astro-cid-4sn4zg3r> 半结构化站点——Playwright + API 混合用 </a> </li><li class="toc-item toc-depth-3" data-astro-cid-4sn4zg3r> <a href="#反爬强的站点别硬来" class="toc-link" data-slug="反爬强的站点别硬来" data-astro-cid-4sn4zg3r> 反爬强的站点——别硬来 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#定时执行" class="toc-link" data-slug="定时执行" data-astro-cid-4sn4zg3r> 定时执行 </a> </li><li class="toc-item toc-depth-2" data-astro-cid-4sn4zg3r> <a href="#小结" class="toc-link" data-slug="小结" data-astro-cid-4sn4zg3r> 小结 </a> </li> </ul> </div> </aside> </div> </section>  </main> <footer class="site-footer"> <div class="container footer-inner"> <div> <span>© 2023–2026 Lieakks</span> <span aria-hidden="true"> · </span> <span>Keep moving</span> </div> <div class="footer-links"> <a href="/tools/">工具箱</a> <a href="/projects/">项目</a> <a href="/blog/">文章</a> <a href="/now/">近况</a> <a href="/rss.xml">RSS</a> <a href="/sitemap-index.xml">Sitemap</a> <a href="https://github.com/Lieakks" target="_blank" rel="noopener noreferrer">GitHub</a> </div> </div> </footer> <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden> <div class="search-dialog"> <div class="search-input-row"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="8"></circle> <path d="m21 21-4.3-4.3"></path> </svg> <label id="search-modal-title" for="search-input" class="skip-link">全站搜索</label> <input id="search-input" type="search" placeholder="搜索文章、工程计算、图片压缩或开源项目…" autocomplete="off" spellcheck="false"> <button id="close-search-btn" type="button" class="btn btn-sm">ESC</button> </div> <div id="search-results" class="search-results"> <div class="search-empty">输入关键词开始搜索（例如：Ubuntu、螺纹、Playwright、dsh-plugins）</div> </div> <div class="search-footer"> <span>支持 ↑ / ↓ 选择，Enter 打开</span> <span id="search-count">全站离线索引</span> </div> </div> </div> <script>
+  (() => {
+    const modal = document.getElementById('search-modal');
+    const openBtn = document.getElementById('open-search-btn');
+    const closeBtn = document.getElementById('close-search-btn');
+    const input = document.getElementById('search-input');
+    const resultsEl = document.getElementById('search-results');
+    const countEl = document.getElementById('search-count');
+
+    if (!modal || !input || !resultsEl || !countEl) return;
+
+    let indexData = null;
+    let selectedIdx = -1;
+    let currentMatches = [];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function ensureIndex() {
+      if (indexData) return indexData;
+      try {
+        const res = await fetch('/search-index.json');
+        indexData = await res.json();
+        countEl.textContent = `已索引 ${indexData.length} 项内容`;
+      } catch {
+        indexData = [];
+        countEl.textContent = '索引加载失败';
+      }
+      return indexData;
+    }
+
+    function scoreItem(item, terms) {
+      const title = (item.title || '').toLowerCase();
+      const desc = (item.description || '').toLowerCase();
+      const tags = (item.tags || []).join(' ').toLowerCase();
+      const body = (item.content || '').toLowerCase();
+      let score = 0;
+
+      for (const term of terms) {
+        let hit = false;
+        if (title.includes(term)) {
+          score += 12;
+          hit = true;
+        }
+        if (tags.includes(term)) {
+          score += 8;
+          hit = true;
+        }
+        if (desc.includes(term)) {
+          score += 5;
+          hit = true;
+        }
+        if (body.includes(term)) {
+          score += 2;
+          hit = true;
+        }
+        if (!hit) return 0;
+      }
+      return score;
+    }
+
+    function renderResults(query) {
+      if (!indexData) return;
+      const trimmed = query.trim().toLowerCase();
+      if (!trimmed) {
+        currentMatches = indexData.slice(0, 8);
+        selectedIdx = currentMatches.length > 0 ? 0 : -1;
+        countEl.textContent = `推荐入口 · 共 ${indexData.length} 项`;
+      } else {
+        const terms = trimmed.split(/\s+/).filter(Boolean);
+        currentMatches = indexData
+          .map((item) => ({ item, score: scoreItem(item, terms) }))
+          .filter((entry) => entry.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 12)
+          .map((entry) => entry.item);
+        selectedIdx = currentMatches.length > 0 ? 0 : -1;
+        countEl.textContent = `找到 ${currentMatches.length} 条结果`;
+      }
+
+      if (currentMatches.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">没有找到匹配 “${escapeHtml(query)}” 的内容</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = currentMatches
+        .map((item, idx) => {
+          const activeClass = idx === selectedIdx ? ' is-selected' : '';
+          return `
+            <a class="search-item${activeClass}" href="${escapeHtml(item.url)}" data-idx="${idx}">
+              <div class="search-item-head">
+                <span class="search-item-title">${escapeHtml(item.title)}</span>
+                <span class="chip chip-accent">${escapeHtml(item.type)}</span>
+              </div>
+              <div class="search-item-desc">${escapeHtml(item.description)}</div>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
+    function updateSelection(nextIdx) {
+      const items = resultsEl.querySelectorAll('.search-item');
+      if (items.length === 0) return;
+      selectedIdx = (nextIdx + items.length) % items.length;
+      items.forEach((el, i) => {
+        el.classList.toggle('is-selected', i === selectedIdx);
+        if (i === selectedIdx) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function openModal() {
+      modal.removeAttribute('hidden');
+      input.focus();
+      await ensureIndex();
+      renderResults(input.value);
+    }
+
+    function closeModal() {
+      modal.setAttribute('hidden', '');
+    }
+
+    if (openBtn) {
+      openBtn.addEventListener('click', openModal);
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeModal);
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    input.addEventListener('input', () => {
+      renderResults(input.value);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        updateSelection(selectedIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        updateSelection(selectedIdx - 1);
+      } else if (e.key === 'Enter' && selectedIdx >= 0 && currentMatches[selectedIdx]) {
+        e.preventDefault();
+        window.location.href = currentMatches[selectedIdx].url;
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.hasAttribute('hidden')) {
+          openModal();
+        } else {
+          closeModal();
+        }
+      } else if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+        closeModal();
+      }
+    });
+  })();
+</script> </body></html>  <script>
+  (() => {
+    const prose = document.getElementById('article-prose');
+    if (prose) {
+      prose.querySelectorAll('pre').forEach((pre) => {
+        if (pre.parentElement && pre.parentElement.classList.contains('code-block-wrap')) {
+          return;
+        }
+        const wrap = document.createElement('div');
+        wrap.className = 'code-block-wrap';
+        pre.parentNode?.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-code-btn';
+        btn.textContent = '复制';
+        btn.setAttribute('aria-label', '复制代码块内容');
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code');
+          const text = code ? code.innerText : pre.innerText;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = '已复制';
+            btn.classList.add('is-copied');
+            setTimeout(() => {
+              btn.textContent = '复制';
+              btn.classList.remove('is-copied');
+            }, 2000);
+          } catch {
+            btn.textContent = '复制失败';
+            setTimeout(() => {
+              btn.textContent = '复制';
+            }, 1500);
+          }
+        });
+        wrap.appendChild(btn);
+      });
+
+      prose.querySelectorAll('table').forEach((table) => {
+        if (table.parentElement && table.parentElement.classList.contains('table-scroll')) {
+          return;
+        }
+        const scrollWrap = document.createElement('div');
+        scrollWrap.className = 'table-scroll';
+        table.parentNode?.insertBefore(scrollWrap, table);
+        scrollWrap.appendChild(table);
+      });
+    }
+
+    const tocLinks = Array.from(document.querySelectorAll('#desktop-toc-list .toc-link'));
+    if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+      const headings = tocLinks
+        .map((link) => {
+          const slug = link.getAttribute('data-slug');
+          return slug ? document.getElementById(slug) : null;
+        })
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              tocLinks.forEach((l) =>
+                l.classList.toggle('is-active', l.getAttribute('data-slug') === id)
+              );
+              break;
+            }
+          }
+        },
+        { rootMargin: '-88px 0px -70% 0px', threshold: 0.1 }
+      );
+
+      headings.forEach((h) => observer.observe(h));
+    }
+  })();
+</script>

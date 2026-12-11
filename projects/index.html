@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>项目展厅 | Lieakks&#39; Zone</title><meta name="description" content="Lieakks 的开源项目、AI 工具插件、Agent Skills 与嵌入式/机器人实践合集。"><meta name="theme-color" content="#0d9488"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://lieakks.com/projects/"><link rel="alternate" type="application/rss+xml" title="Lieakks' Zone RSS" href="/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="项目展厅 | Lieakks' Zone"><meta property="og:description" content="Lieakks 的开源项目、AI 工具插件、Agent Skills 与嵌入式/机器人实践合集。"><meta property="og:url" content="https://lieakks.com/projects/"><meta property="og:site_name" content="Lieakks' Zone"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : prefersDark
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/about.BWtGjIZj.css">
+<style>.project-card[data-astro-cid-aid3sr62]{display:flex;flex-direction:column;scroll-margin-top:84px}.project-card[data-astro-cid-aid3sr62][hidden]{display:none}.project-head[data-astro-cid-aid3sr62]{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.85rem}.project-badges[data-astro-cid-aid3sr62]{display:flex;flex-wrap:wrap;gap:.4rem}.project-title[data-astro-cid-aid3sr62]{font-size:1.25rem;margin-bottom:.5rem}.project-summary[data-astro-cid-aid3sr62]{color:var(--text-body);font-size:.94rem;margin:0 0 .85rem}.project-highlights[data-astro-cid-aid3sr62]{margin:0 0 1rem;padding-left:1.15rem;color:var(--text-muted);font-size:.88rem}.project-highlights[data-astro-cid-aid3sr62] li[data-astro-cid-aid3sr62]+li[data-astro-cid-aid3sr62]{margin-top:.3rem}.project-tech[data-astro-cid-aid3sr62]{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.15rem}.project-footer[data-astro-cid-aid3sr62]{margin-top:auto;padding-top:.9rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}.project-stats[data-astro-cid-aid3sr62]{display:flex;flex-wrap:wrap;gap:.75rem;font-size:.82rem;color:var(--text-muted)}.project-links[data-astro-cid-aid3sr62]{display:flex;flex-wrap:wrap;gap:.45rem}.sync-note[data-astro-cid-aid3sr62]{margin-top:1.75rem;font-size:.84rem;color:var(--text-muted)}
+</style></head> <body> <a class="skip-link" href="#main-content">跳到正文</a> <header class="site-header" data-astro-cid-3ef6ksr2> <div class="container header-inner" data-astro-cid-3ef6ksr2> <a href="/" class="brand-link" data-astro-cid-3ef6ksr2> <img src="/favicon.svg" alt="" class="brand-mark" width="28" height="28" data-astro-cid-3ef6ksr2> <span data-astro-cid-3ef6ksr2>Lieakks&#39; Zone</span> </a> <nav class="nav-links" aria-label="主导航" data-astro-cid-3ef6ksr2> <a href="/" class="nav-link" data-astro-cid-3ef6ksr2> 首页 </a><a href="/tools/" class="nav-link" data-astro-cid-3ef6ksr2> 工具箱 </a><a href="/projects/" class="nav-link is-active" aria-current="page" data-astro-cid-3ef6ksr2> 项目 </a><a href="/blog/" class="nav-link" data-astro-cid-3ef6ksr2> 文章 </a><a href="/now/" class="nav-link" data-astro-cid-3ef6ksr2> 近况 </a><a href="/about/" class="nav-link" data-astro-cid-3ef6ksr2> 关于 </a> </nav> <div class="header-actions" data-astro-cid-3ef6ksr2> <button id="open-search-btn" type="button" class="icon-btn" aria-label="全站搜索 (Ctrl+K)" title="全站搜索 (Ctrl+K)" data-astro-cid-3ef6ksr2> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <circle cx="11" cy="11" r="8" data-astro-cid-3ef6ksr2></circle> <path d="m21 21-4.3-4.3" data-astro-cid-3ef6ksr2></path> </svg> <span data-astro-cid-3ef6ksr2>搜索</span> <span class="kbd-hint" data-astro-cid-3ef6ksr2>⌘K</span> </button> <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="切换浅色/深色主题" title="切换浅色/深色主题" data-astro-cid-3ef6ksr2> <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <circle cx="12" cy="12" r="4" data-astro-cid-3ef6ksr2></circle> <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" data-astro-cid-3ef6ksr2></path> </svg> <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" data-astro-cid-3ef6ksr2></path> </svg> </button> <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-toggle" aria-label="展开菜单" aria-expanded="false" aria-controls="mobile-nav" data-astro-cid-3ef6ksr2> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <path d="M4 6h16M4 12h16M4 18h16" data-astro-cid-3ef6ksr2></path> </svg> </button> </div> </div> <div id="mobile-nav" class="mobile-nav" hidden data-astro-cid-3ef6ksr2> <nav class="mobile-nav-list" aria-label="移动端导航" data-astro-cid-3ef6ksr2> <a href="/" class="nav-link" data-astro-cid-3ef6ksr2> 首页 </a><a href="/tools/" class="nav-link" data-astro-cid-3ef6ksr2> 工具箱 </a><a href="/projects/" class="nav-link is-active" data-astro-cid-3ef6ksr2> 项目 </a><a href="/blog/" class="nav-link" data-astro-cid-3ef6ksr2> 文章 </a><a href="/now/" class="nav-link" data-astro-cid-3ef6ksr2> 近况 </a><a href="/about/" class="nav-link" data-astro-cid-3ef6ksr2> 关于 </a> </nav> </div> </header>  <script>
+  (() => {
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+      });
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileNav.hasAttribute('hidden');
+        if (isHidden) {
+          mobileNav.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileNav.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
+</script> <main id="main-content">  <section class="page-header" data-astro-cid-aid3sr62> <div class="container" data-astro-cid-aid3sr62> <h1 data-astro-cid-aid3sr62>项目展厅</h1> <p class="page-lead" data-astro-cid-aid3sr62>
+沉淀在 GitHub 上的实战项目与脚本工具，涵盖 AI 工作流增强、科研辅助 Skills、嵌入式与具身机器人探索。仓库状态在站点构建期自动从 GitHub 同步。
+</p> </div> </section> <section class="page-section" data-astro-cid-aid3sr62> <div class="container" data-astro-cid-aid3sr62> <div class="filter-bar" role="group" aria-label="按项目类别筛选" data-astro-cid-aid3sr62> <button type="button" class="filter-btn is-active" data-filter="全部" data-astro-cid-aid3sr62> 全部 </button><button type="button" class="filter-btn" data-filter="AI 与效率" data-astro-cid-aid3sr62> AI 与效率 </button><button type="button" class="filter-btn" data-filter="硬件与机器人" data-astro-cid-aid3sr62> 硬件与机器人 </button><button type="button" class="filter-btn" data-filter="Web 与工具" data-astro-cid-aid3sr62> Web 与工具 </button> </div> <div id="projects-grid" class="grid-2" data-astro-cid-aid3sr62> <article id="dsh-plugins" class="card project-card" data-category="AI 与效率" data-astro-cid-aid3sr62> <div class="project-head" data-astro-cid-aid3sr62> <div class="project-badges" data-astro-cid-aid3sr62> <span class="chip chip-accent" data-astro-cid-aid3sr62>AI 与效率</span>  </div> <span class="chip tabular" title="构建时已从 GitHub API 同步" data-astro-cid-aid3sr62> GitHub 已同步 </span> </div> <h2 class="project-title" data-astro-cid-aid3sr62>dsh-plugins</h2> <p class="project-summary" data-astro-cid-aid3sr62>DeepSeek Harness 本地 Web 插件集：为对话工作台补齐账号余额侧边栏、自定义皮肤与背景图、会话额度消耗统计、侧栏 Markdown 编辑器和输入框润色。</p> <ul class="project-highlights" data-astro-cid-aid3sr62> <li data-astro-cid-aid3sr62>左侧栏常驻账号充值/赠送余额与实时消费增量浮窗</li><li data-astro-cid-aid3sr62>支持极光青/暖沙/森林/霓虹紫等浅暗双色皮肤与壁纸对比度调节</li><li data-astro-cid-aid3sr62>内置四模式侧栏 Markdown 编辑器与一键提示词润色工具</li> </ul> <div class="project-tech" data-astro-cid-aid3sr62> <span class="chip" data-astro-cid-aid3sr62>JavaScript</span><span class="chip" data-astro-cid-aid3sr62>CSS</span><span class="chip" data-astro-cid-aid3sr62>Local Plugins</span> </div> <div class="project-footer" data-astro-cid-aid3sr62> <div class="project-stats tabular" data-astro-cid-aid3sr62> <span data-astro-cid-aid3sr62>JavaScript</span> <span data-astro-cid-aid3sr62>★ 0</span>  <span data-astro-cid-aid3sr62>更新 2026-11-30</span> </div> <div class="project-links" data-astro-cid-aid3sr62> <a href="https://github.com/Lieakks/dsh-plugins" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-astro-cid-aid3sr62> 查看仓库 ↗ </a>  </div> </div> </article><article id="workbuddy-skills" class="card project-card" data-category="AI 与效率" data-astro-cid-aid3sr62> <div class="project-head" data-astro-cid-aid3sr62> <div class="project-badges" data-astro-cid-aid3sr62> <span class="chip chip-accent" data-astro-cid-aid3sr62>AI 与效率</span>  </div> <span class="chip tabular" title="构建时已从 GitHub API 同步" data-astro-cid-aid3sr62> GitHub 已同步 </span> </div> <h2 class="project-title" data-astro-cid-aid3sr62>workbuddy-skills</h2> <p class="project-summary" data-astro-cid-aid3sr62>WorkBuddy 自定义 Skill 与本地 MCP 配置集合：覆盖科研人员近 5 年论文发表分析（含分区/影响因子 HTML 报告）、博导培养时长检索，以及 Zotero / Obsidian MCP 接入。</p> <ul class="project-highlights" data-astro-cid-aid3sr62> <li data-astro-cid-aid3sr62>OpenAlex + Semantic Scholar 双源互补与 CCF/中科院分区自动分析</li><li data-astro-cid-aid3sr62>纯 Python 标准库实现科研统计脚本，开箱即用零外部依赖</li><li data-astro-cid-aid3sr62>提供 zotero-mcp 与 obsidian-lifeos 本地服务配置与 Agent 引导文档</li> </ul> <div class="project-tech" data-astro-cid-aid3sr62> <span class="chip" data-astro-cid-aid3sr62>Python</span><span class="chip" data-astro-cid-aid3sr62>Agent Skills</span><span class="chip" data-astro-cid-aid3sr62>MCP</span> </div> <div class="project-footer" data-astro-cid-aid3sr62> <div class="project-stats tabular" data-astro-cid-aid3sr62> <span data-astro-cid-aid3sr62>Python</span> <span data-astro-cid-aid3sr62>★ 0</span>  <span data-astro-cid-aid3sr62>更新 2026-08-31</span> </div> <div class="project-links" data-astro-cid-aid3sr62> <a href="https://github.com/Lieakks/workbuddy-skills" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-astro-cid-aid3sr62> 查看仓库 ↗ </a>  </div> </div> </article><article id="lieakks-zone" class="card project-card" data-category="Web 与工具" data-astro-cid-aid3sr62> <div class="project-head" data-astro-cid-aid3sr62> <div class="project-badges" data-astro-cid-aid3sr62> <span class="chip chip-accent" data-astro-cid-aid3sr62>Web 与工具</span> <span class="chip" data-astro-cid-aid3sr62>私有源码</span> </div> <span class="chip tabular" title="构建时已从 GitHub API 同步" data-astro-cid-aid3sr62> GitHub 已同步 </span> </div> <h2 class="project-title" data-astro-cid-aid3sr62>Lieakks&#39; Zone</h2> <p class="project-summary" data-astro-cid-aid3sr62>个人数字门户与浏览器工具集合（即本站）：从 Hexo 迁移重构为 Astro 5 静态架构，整合机械工程速算器、本地图片 WebP 压缩器、项目展厅、Now 近况与技术笔记。</p> <ul class="project-highlights" data-astro-cid-aid3sr62> <li data-astro-cid-aid3sr62>纯前端机械速算与图片压缩工具，日常打开即用且零服务端维护</li><li data-astro-cid-aid3sr62>构建期自动同步 GitHub 仓库动态并生成全站搜索、RSS 与 Sitemap</li><li data-astro-cid-aid3sr62>GitHub Actions 自动构建并推送至 Lieakks.github.io 托管</li> </ul> <div class="project-tech" data-astro-cid-aid3sr62> <span class="chip" data-astro-cid-aid3sr62>Astro</span><span class="chip" data-astro-cid-aid3sr62>TypeScript</span><span class="chip" data-astro-cid-aid3sr62>Vanilla CSS</span><span class="chip" data-astro-cid-aid3sr62>GitHub Actions</span> </div> <div class="project-footer" data-astro-cid-aid3sr62> <div class="project-stats tabular" data-astro-cid-aid3sr62> <span data-astro-cid-aid3sr62>JavaScript</span> <span data-astro-cid-aid3sr62>★ 0</span>  <span data-astro-cid-aid3sr62>更新 2026-12-11</span> </div> <div class="project-links" data-astro-cid-aid3sr62> <a href="https://lieakks.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-astro-cid-aid3sr62> 访问站点 ↗ </a> <a href="https://github.com/Lieakks/Lieakks.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-astro-cid-aid3sr62>
+产物仓库 ↗
+</a> </div> </div> </article><article id="xlerobot" class="card project-card" data-category="硬件与机器人" data-astro-cid-aid3sr62> <div class="project-head" data-astro-cid-aid3sr62> <div class="project-badges" data-astro-cid-aid3sr62> <span class="chip chip-accent" data-astro-cid-aid3sr62>硬件与机器人</span> <span class="chip" data-astro-cid-aid3sr62>Fork · 具身实践</span> </div> <span class="chip tabular" title="构建时已从 GitHub API 同步" data-astro-cid-aid3sr62> GitHub 已同步 </span> </div> <h2 class="project-title" data-astro-cid-aid3sr62>XLeRobot</h2> <p class="project-summary" data-astro-cid-aid3sr62>低成本开源双臂移动家庭机器人（$660 方案）的学习与复刻仓库，围绕机械臂结构设计、运动控制链路与 Python 驱动开展具身智能实践。</p> <ul class="project-highlights" data-astro-cid-aid3sr62> <li data-astro-cid-aid3sr62>从机械结构与传动视角切入开源双臂机器人本体</li><li data-astro-cid-aid3sr62>跟进低成本伺服控制、传感器接入与控制脚本验证</li> </ul> <div class="project-tech" data-astro-cid-aid3sr62> <span class="chip" data-astro-cid-aid3sr62>Python</span><span class="chip" data-astro-cid-aid3sr62>Robotics</span><span class="chip" data-astro-cid-aid3sr62>Hardware</span> </div> <div class="project-footer" data-astro-cid-aid3sr62> <div class="project-stats tabular" data-astro-cid-aid3sr62> <span data-astro-cid-aid3sr62>Python</span> <span data-astro-cid-aid3sr62>★ 0</span>  <span data-astro-cid-aid3sr62>更新 2026-07-22</span> </div> <div class="project-links" data-astro-cid-aid3sr62> <a href="https://github.com/Lieakks/XLeRobot" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-astro-cid-aid3sr62> 查看仓库 ↗ </a>  </div> </div> </article><article id="arduino" class="card project-card" data-category="硬件与机器人" data-astro-cid-aid3sr62> <div class="project-head" data-astro-cid-aid3sr62> <div class="project-badges" data-astro-cid-aid3sr62> <span class="chip chip-accent" data-astro-cid-aid3sr62>硬件与机器人</span>  </div> <span class="chip tabular" title="构建时已从 GitHub API 同步" data-astro-cid-aid3sr62> GitHub 已同步 </span> </div> <h2 class="project-title" data-astro-cid-aid3sr62>Arduino</h2> <p class="project-summary" data-astro-cid-aid3sr62>Arduino 与单片机入门阶段的代码存档，记录常见外设驱动、串口调试与硬件控制实验。</p> <ul class="project-highlights" data-astro-cid-aid3sr62> <li data-astro-cid-aid3sr62>积累基础硬件引脚控制与传感器通信实验代码</li><li data-astro-cid-aid3sr62>为后续嵌入式系统深入学习奠定底层基础</li> </ul> <div class="project-tech" data-astro-cid-aid3sr62> <span class="chip" data-astro-cid-aid3sr62>Arduino</span><span class="chip" data-astro-cid-aid3sr62>C++</span><span class="chip" data-astro-cid-aid3sr62>Embedded</span> </div> <div class="project-footer" data-astro-cid-aid3sr62> <div class="project-stats tabular" data-astro-cid-aid3sr62> <span data-astro-cid-aid3sr62>C++</span> <span data-astro-cid-aid3sr62>★ 0</span>  <span data-astro-cid-aid3sr62>更新 2023-04-19</span> </div> <div class="project-links" data-astro-cid-aid3sr62> <a href="https://github.com/Lieakks/Arduino" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-astro-cid-aid3sr62> 查看仓库 ↗ </a>  </div> </div> </article><article id="import-txt-bulk" class="card project-card" data-category="Web 与工具" data-astro-cid-aid3sr62> <div class="project-head" data-astro-cid-aid3sr62> <div class="project-badges" data-astro-cid-aid3sr62> <span class="chip chip-accent" data-astro-cid-aid3sr62>Web 与工具</span>  </div> <span class="chip tabular" title="构建时已从 GitHub API 同步" data-astro-cid-aid3sr62> GitHub 已同步 </span> </div> <h2 class="project-title" data-astro-cid-aid3sr62>import_txt_bulk.py</h2> <p class="project-summary" data-astro-cid-aid3sr62>轻量级 Python 批量文本处理与导入脚本，用于替代手工复制整理重复文本文件。</p> <ul class="project-highlights" data-astro-cid-aid3sr62> <li data-astro-cid-aid3sr62>以最小脚本解决日常批量文本导入痛点</li> </ul> <div class="project-tech" data-astro-cid-aid3sr62> <span class="chip" data-astro-cid-aid3sr62>Python</span><span class="chip" data-astro-cid-aid3sr62>Automation</span> </div> <div class="project-footer" data-astro-cid-aid3sr62> <div class="project-stats tabular" data-astro-cid-aid3sr62> <span data-astro-cid-aid3sr62>Python</span> <span data-astro-cid-aid3sr62>★ 0</span>  <span data-astro-cid-aid3sr62>更新 2022-11-05</span> </div> <div class="project-links" data-astro-cid-aid3sr62> <a href="https://github.com/Lieakks/import_txt_bulk.py" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-astro-cid-aid3sr62> 查看仓库 ↗ </a>  </div> </div> </article> </div> <p class="sync-note tabular" data-astro-cid-aid3sr62>
+共展示 6 个项目（其中 6 个在构建期通过 GitHub REST API 同步最新状态，同步时间：2026-12-11）。
+</p> </div> </section>  </main> <footer class="site-footer"> <div class="container footer-inner"> <div> <span>© 2023–2026 Lieakks</span> <span aria-hidden="true"> · </span> <span>Keep moving</span> </div> <div class="footer-links"> <a href="/tools/">工具箱</a> <a href="/projects/">项目</a> <a href="/blog/">文章</a> <a href="/now/">近况</a> <a href="/rss.xml">RSS</a> <a href="/sitemap-index.xml">Sitemap</a> <a href="https://github.com/Lieakks" target="_blank" rel="noopener noreferrer">GitHub</a> </div> </div> </footer> <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden> <div class="search-dialog"> <div class="search-input-row"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="8"></circle> <path d="m21 21-4.3-4.3"></path> </svg> <label id="search-modal-title" for="search-input" class="skip-link">全站搜索</label> <input id="search-input" type="search" placeholder="搜索文章、工程计算、图片压缩或开源项目…" autocomplete="off" spellcheck="false"> <button id="close-search-btn" type="button" class="btn btn-sm">ESC</button> </div> <div id="search-results" class="search-results"> <div class="search-empty">输入关键词开始搜索（例如：Ubuntu、螺纹、Playwright、dsh-plugins）</div> </div> <div class="search-footer"> <span>支持 ↑ / ↓ 选择，Enter 打开</span> <span id="search-count">全站离线索引</span> </div> </div> </div> <script>
+  (() => {
+    const modal = document.getElementById('search-modal');
+    const openBtn = document.getElementById('open-search-btn');
+    const closeBtn = document.getElementById('close-search-btn');
+    const input = document.getElementById('search-input');
+    const resultsEl = document.getElementById('search-results');
+    const countEl = document.getElementById('search-count');
+
+    if (!modal || !input || !resultsEl || !countEl) return;
+
+    let indexData = null;
+    let selectedIdx = -1;
+    let currentMatches = [];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function ensureIndex() {
+      if (indexData) return indexData;
+      try {
+        const res = await fetch('/search-index.json');
+        indexData = await res.json();
+        countEl.textContent = `已索引 ${indexData.length} 项内容`;
+      } catch {
+        indexData = [];
+        countEl.textContent = '索引加载失败';
+      }
+      return indexData;
+    }
+
+    function scoreItem(item, terms) {
+      const title = (item.title || '').toLowerCase();
+      const desc = (item.description || '').toLowerCase();
+      const tags = (item.tags || []).join(' ').toLowerCase();
+      const body = (item.content || '').toLowerCase();
+      let score = 0;
+
+      for (const term of terms) {
+        let hit = false;
+        if (title.includes(term)) {
+          score += 12;
+          hit = true;
+        }
+        if (tags.includes(term)) {
+          score += 8;
+          hit = true;
+        }
+        if (desc.includes(term)) {
+          score += 5;
+          hit = true;
+        }
+        if (body.includes(term)) {
+          score += 2;
+          hit = true;
+        }
+        if (!hit) return 0;
+      }
+      return score;
+    }
+
+    function renderResults(query) {
+      if (!indexData) return;
+      const trimmed = query.trim().toLowerCase();
+      if (!trimmed) {
+        currentMatches = indexData.slice(0, 8);
+        selectedIdx = currentMatches.length > 0 ? 0 : -1;
+        countEl.textContent = `推荐入口 · 共 ${indexData.length} 项`;
+      } else {
+        const terms = trimmed.split(/\s+/).filter(Boolean);
+        currentMatches = indexData
+          .map((item) => ({ item, score: scoreItem(item, terms) }))
+          .filter((entry) => entry.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 12)
+          .map((entry) => entry.item);
+        selectedIdx = currentMatches.length > 0 ? 0 : -1;
+        countEl.textContent = `找到 ${currentMatches.length} 条结果`;
+      }
+
+      if (currentMatches.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">没有找到匹配 “${escapeHtml(query)}” 的内容</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = currentMatches
+        .map((item, idx) => {
+          const activeClass = idx === selectedIdx ? ' is-selected' : '';
+          return `
+            <a class="search-item${activeClass}" href="${escapeHtml(item.url)}" data-idx="${idx}">
+              <div class="search-item-head">
+                <span class="search-item-title">${escapeHtml(item.title)}</span>
+                <span class="chip chip-accent">${escapeHtml(item.type)}</span>
+              </div>
+              <div class="search-item-desc">${escapeHtml(item.description)}</div>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
+    function updateSelection(nextIdx) {
+      const items = resultsEl.querySelectorAll('.search-item');
+      if (items.length === 0) return;
+      selectedIdx = (nextIdx + items.length) % items.length;
+      items.forEach((el, i) => {
+        el.classList.toggle('is-selected', i === selectedIdx);
+        if (i === selectedIdx) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function openModal() {
+      modal.removeAttribute('hidden');
+      input.focus();
+      await ensureIndex();
+      renderResults(input.value);
+    }
+
+    function closeModal() {
+      modal.setAttribute('hidden', '');
+    }
+
+    if (openBtn) {
+      openBtn.addEventListener('click', openModal);
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeModal);
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    input.addEventListener('input', () => {
+      renderResults(input.value);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        updateSelection(selectedIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        updateSelection(selectedIdx - 1);
+      } else if (e.key === 'Enter' && selectedIdx >= 0 && currentMatches[selectedIdx]) {
+        e.preventDefault();
+        window.location.href = currentMatches[selectedIdx].url;
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.hasAttribute('hidden')) {
+          openModal();
+        } else {
+          closeModal();
+        }
+      } else if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+        closeModal();
+      }
+    });
+  })();
+</script> </body></html>  <script>
+  (() => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#projects-grid .project-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const match = filter === '全部' || cat === filter;
+          if (match) {
+            card.removeAttribute('hidden');
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,761 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>机械工程速算工具 | Lieakks&#39; Zone</title><meta name="description" content="公制螺纹底孔/通孔/内六角沉头孔速查表（M1.6–M36）、电机功率-扭矩-转速与减速机计算、常用机械单位双向实时换算。"><meta name="theme-color" content="#0d9488"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://lieakks.com/tools/mech-calc/"><link rel="alternate" type="application/rss+xml" title="Lieakks' Zone RSS" href="/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="机械工程速算工具 | Lieakks' Zone"><meta property="og:description" content="公制螺纹底孔/通孔/内六角沉头孔速查表（M1.6–M36）、电机功率-扭矩-转速与减速机计算、常用机械单位双向实时换算。"><meta property="og:url" content="https://lieakks.com/tools/mech-calc/"><meta property="og:site_name" content="Lieakks' Zone"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : prefersDark
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/about.BWtGjIZj.css">
+<link rel="stylesheet" href="/_astro/mech-calc.DdbDHeAI.css"></head> <body> <a class="skip-link" href="#main-content">跳到正文</a> <header class="site-header" data-astro-cid-3ef6ksr2> <div class="container header-inner" data-astro-cid-3ef6ksr2> <a href="/" class="brand-link" data-astro-cid-3ef6ksr2> <img src="/favicon.svg" alt="" class="brand-mark" width="28" height="28" data-astro-cid-3ef6ksr2> <span data-astro-cid-3ef6ksr2>Lieakks&#39; Zone</span> </a> <nav class="nav-links" aria-label="主导航" data-astro-cid-3ef6ksr2> <a href="/" class="nav-link" data-astro-cid-3ef6ksr2> 首页 </a><a href="/tools/" class="nav-link is-active" aria-current="page" data-astro-cid-3ef6ksr2> 工具箱 </a><a href="/projects/" class="nav-link" data-astro-cid-3ef6ksr2> 项目 </a><a href="/blog/" class="nav-link" data-astro-cid-3ef6ksr2> 文章 </a><a href="/now/" class="nav-link" data-astro-cid-3ef6ksr2> 近况 </a><a href="/about/" class="nav-link" data-astro-cid-3ef6ksr2> 关于 </a> </nav> <div class="header-actions" data-astro-cid-3ef6ksr2> <button id="open-search-btn" type="button" class="icon-btn" aria-label="全站搜索 (Ctrl+K)" title="全站搜索 (Ctrl+K)" data-astro-cid-3ef6ksr2> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <circle cx="11" cy="11" r="8" data-astro-cid-3ef6ksr2></circle> <path d="m21 21-4.3-4.3" data-astro-cid-3ef6ksr2></path> </svg> <span data-astro-cid-3ef6ksr2>搜索</span> <span class="kbd-hint" data-astro-cid-3ef6ksr2>⌘K</span> </button> <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="切换浅色/深色主题" title="切换浅色/深色主题" data-astro-cid-3ef6ksr2> <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <circle cx="12" cy="12" r="4" data-astro-cid-3ef6ksr2></circle> <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" data-astro-cid-3ef6ksr2></path> </svg> <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" data-astro-cid-3ef6ksr2></path> </svg> </button> <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-toggle" aria-label="展开菜单" aria-expanded="false" aria-controls="mobile-nav" data-astro-cid-3ef6ksr2> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-3ef6ksr2> <path d="M4 6h16M4 12h16M4 18h16" data-astro-cid-3ef6ksr2></path> </svg> </button> </div> </div> <div id="mobile-nav" class="mobile-nav" hidden data-astro-cid-3ef6ksr2> <nav class="mobile-nav-list" aria-label="移动端导航" data-astro-cid-3ef6ksr2> <a href="/" class="nav-link" data-astro-cid-3ef6ksr2> 首页 </a><a href="/tools/" class="nav-link is-active" data-astro-cid-3ef6ksr2> 工具箱 </a><a href="/projects/" class="nav-link" data-astro-cid-3ef6ksr2> 项目 </a><a href="/blog/" class="nav-link" data-astro-cid-3ef6ksr2> 文章 </a><a href="/now/" class="nav-link" data-astro-cid-3ef6ksr2> 近况 </a><a href="/about/" class="nav-link" data-astro-cid-3ef6ksr2> 关于 </a> </nav> </div> </header>  <script>
+  (() => {
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+      });
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileNav.hasAttribute('hidden');
+        if (isHidden) {
+          mobileNav.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileNav.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
+</script> <main id="main-content">  <section class="page-header" data-astro-cid-avk5u7co> <div class="container" data-astro-cid-avk5u7co> <div class="tool-breadcrumb" data-astro-cid-avk5u7co> <a href="/tools/" data-astro-cid-avk5u7co>← 返回工具箱</a> </div> <h1 data-astro-cid-avk5u7co>机械工程速算工具</h1> <p class="page-lead" data-astro-cid-avk5u7co>
+纯前端实时计算与标准查表：覆盖公制粗牙螺纹底孔/通孔/沉头孔（ISO 261 / ISO 273 / DIN 912）、电机与减速机扭矩功率反算，以及常用工程单位换算。
+</p> </div> </section> <section class="page-section" data-astro-cid-avk5u7co> <div class="container" data-astro-cid-avk5u7co> <div class="tab-bar" role="tablist" aria-label="机械计算模块切换" data-astro-cid-avk5u7co> <button id="tab-thread" type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-thread" data-tab="thread" data-astro-cid-avk5u7co>
+1. 公制螺纹与过孔速查
+</button> <button id="tab-motor" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-motor" data-tab="motor" data-astro-cid-avk5u7co>
+2. 电机功率 / 扭矩 / 减速比
+</button> <button id="tab-unit" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-unit" data-tab="unit" data-astro-cid-avk5u7co>
+3. 工程单位双向换算
+</button> </div> <!-- Panel 1: Thread Lookup --> <section id="panel-thread" class="tab-panel" role="tabpanel" aria-labelledby="tab-thread" data-astro-cid-avk5u7co> <div class="card panel-controls" data-astro-cid-avk5u7co> <div class="thread-toolbar" data-astro-cid-avk5u7co> <div class="field-inline" data-astro-cid-avk5u7co> <label for="thread-search" data-astro-cid-avk5u7co>搜索规格：</label> <input id="thread-search" type="search" class="input-control" placeholder="如 M6、5.0、11..." data-astro-cid-avk5u7co> </div> <div class="quick-pills" id="thread-quick-pills" aria-label="常用规格快捷选择" data-astro-cid-avk5u7co> <button type="button" class="pill-btn" data-spec="M2" data-astro-cid-avk5u7co> M2 </button><button type="button" class="pill-btn" data-spec="M2.5" data-astro-cid-avk5u7co> M2.5 </button><button type="button" class="pill-btn" data-spec="M3" data-astro-cid-avk5u7co> M3 </button><button type="button" class="pill-btn" data-spec="M4" data-astro-cid-avk5u7co> M4 </button><button type="button" class="pill-btn" data-spec="M5" data-astro-cid-avk5u7co> M5 </button><button type="button" class="pill-btn is-active" data-spec="M6" data-astro-cid-avk5u7co> M6 </button><button type="button" class="pill-btn" data-spec="M8" data-astro-cid-avk5u7co> M8 </button><button type="button" class="pill-btn" data-spec="M10" data-astro-cid-avk5u7co> M10 </button><button type="button" class="pill-btn" data-spec="M12" data-astro-cid-avk5u7co> M12 </button><button type="button" class="pill-btn" data-spec="M16" data-astro-cid-avk5u7co> M16 </button><button type="button" class="pill-btn" data-spec="M20" data-astro-cid-avk5u7co> M20 </button> </div> </div> <div id="selected-thread-summary" class="thread-summary-card" data-astro-cid-avk5u7co> <!-- Populated by JS --> </div> </div> <div class="table-scroll" data-astro-cid-avk5u7co> <table class="data-table tabular" id="thread-table" data-astro-cid-avk5u7co> <thead data-astro-cid-avk5u7co> <tr data-astro-cid-avk5u7co> <th data-astro-cid-avk5u7co>规格</th> <th data-astro-cid-avk5u7co>螺距 P (mm)</th> <th data-astro-cid-avk5u7co>攻丝底孔 Ø (mm)</th> <th data-astro-cid-avk5u7co>精装配通孔 (mm)</th> <th data-astro-cid-avk5u7co>中装配通孔 (mm)</th> <th data-astro-cid-avk5u7co>粗装配通孔 (mm)</th> <th data-astro-cid-avk5u7co>内六角沉头孔 Ø × 深 (mm)</th> <th data-astro-cid-avk5u7co>内六角扳手 S (mm)</th> </tr> </thead> <tbody id="thread-tbody" data-astro-cid-avk5u7co></tbody> </table> </div> <p class="calc-footnote" data-astro-cid-avk5u7co>
+参考标准：ISO 261 / GB/T 196 粗牙螺距、ISO 273 螺栓通孔（精/中/粗三档）、DIN 912 / GB/T 70.1 圆柱头内六角螺钉沉头尺寸（实际加工可按材料硬度与表面处理微调底孔）。
+</p> </section> <!-- Panel 2: Motor / Gearbox Calculator --> <section id="panel-motor" class="tab-panel" role="tabpanel" aria-labelledby="tab-motor" hidden data-astro-cid-avk5u7co> <div class="grid-2 motor-layout" data-astro-cid-avk5u7co> <div class="card" data-astro-cid-avk5u7co> <h2 class="sub-heading" data-astro-cid-avk5u7co>输入参数</h2> <div class="form-group" data-astro-cid-avk5u7co> <label class="form-label" data-astro-cid-avk5u7co>求解目标</label> <div class="solve-mode-group" id="solve-mode-group" data-astro-cid-avk5u7co> <button type="button" class="filter-btn is-active" data-mode="torque" data-astro-cid-avk5u7co>
+求扭矩 T
+</button> <button type="button" class="filter-btn" data-mode="power" data-astro-cid-avk5u7co>
+求功率 P
+</button> <button type="button" class="filter-btn" data-mode="speed" data-astro-cid-avk5u7co>
+求转速 n
+</button> </div> </div> <div class="form-row" id="field-power" data-astro-cid-avk5u7co> <label for="input-power" class="form-label" data-astro-cid-avk5u7co>电机功率 P</label> <div class="input-with-unit" data-astro-cid-avk5u7co> <input id="input-power" type="number" step="any" min="0" value="0.75" class="input-control tabular" data-astro-cid-avk5u7co> <select id="unit-power" class="select-control" data-astro-cid-avk5u7co> <option value="kW" selected data-astro-cid-avk5u7co>kW</option> <option value="W" data-astro-cid-avk5u7co>W</option> </select> </div> </div> <div class="form-row" id="field-speed" data-astro-cid-avk5u7co> <label for="input-speed" class="form-label" data-astro-cid-avk5u7co>电机转速 n (rpm)</label> <input id="input-speed" type="number" step="any" min="0" value="1450" class="input-control tabular" data-astro-cid-avk5u7co> </div> <div class="form-row" id="field-torque" hidden data-astro-cid-avk5u7co> <label for="input-torque" class="form-label" data-astro-cid-avk5u7co>电机输出扭矩 T</label> <div class="input-with-unit" data-astro-cid-avk5u7co> <input id="input-torque" type="number" step="any" min="0" value="4.94" class="input-control tabular" data-astro-cid-avk5u7co> <select id="unit-torque" class="select-control" data-astro-cid-avk5u7co> <option value="Nm" selected data-astro-cid-avk5u7co>N·m</option> <option value="kgfcm" data-astro-cid-avk5u7co>kgf·cm</option> <option value="mNm" data-astro-cid-avk5u7co>mN·m</option> </select> </div> </div> <hr class="divider" data-astro-cid-avk5u7co> <div class="grid-2 compact-grid" data-astro-cid-avk5u7co> <div class="form-row" data-astro-cid-avk5u7co> <label for="input-ratio" class="form-label" data-astro-cid-avk5u7co>减速比 i</label> <input id="input-ratio" type="number" step="any" min="0.01" value="10" class="input-control tabular" data-astro-cid-avk5u7co> </div> <div class="form-row" data-astro-cid-avk5u7co> <label for="input-eff" class="form-label" data-astro-cid-avk5u7co>传动效率 η (%)</label> <input id="input-eff" type="number" step="0.5" min="1" max="100" value="90" class="input-control tabular" data-astro-cid-avk5u7co> </div> </div> <p class="field-hint" data-astro-cid-avk5u7co>
+直驱可设 <code data-astro-cid-avk5u7co>i = 1</code>、<code data-astro-cid-avk5u7co>η = 100%</code>；带单级行星/齿轮减速机常见效率约 85%–95%。
+</p> </div> <div class="card result-card" data-astro-cid-avk5u7co> <div class="result-head" data-astro-cid-avk5u7co> <h2 class="sub-heading" data-astro-cid-avk5u7co>实时计算结果</h2> <button type="button" id="copy-motor-btn" class="btn btn-sm" data-astro-cid-avk5u7co>
+复制计算摘要
+</button> </div> <div id="motor-results" class="motor-results tabular" data-astro-cid-avk5u7co> <!-- Populated by JS --> </div> <div class="formula-box" data-astro-cid-avk5u7co> <strong data-astro-cid-avk5u7co>计算公式：</strong> <span data-astro-cid-avk5u7co><code data-astro-cid-avk5u7co>T(N·m) = 9549.30 × P(kW) / n(rpm)</code>（工程简式 <code data-astro-cid-avk5u7co>9550</code>）</span> <span data-astro-cid-avk5u7co><code data-astro-cid-avk5u7co>ω(rad/s) = 2πn / 60</code>，<code data-astro-cid-avk5u7co>T_out = T_motor × i × η</code>，<code data-astro-cid-avk5u7co>n_out = n_motor / i</code></span> </div> </div> </div> </section> <!-- Panel 3: Unit Converter --> <section id="panel-unit" class="tab-panel" role="tabpanel" aria-labelledby="tab-unit" hidden data-astro-cid-avk5u7co> <div class="card" data-astro-cid-avk5u7co> <div class="filter-bar" id="unit-cat-bar" role="group" aria-label="单位分类" data-astro-cid-avk5u7co> <button type="button" class="filter-btn is-active" data-unit-cat="torque" data-astro-cid-avk5u7co>
+扭矩 (Torque)
+</button> <button type="button" class="filter-btn" data-unit-cat="force" data-astro-cid-avk5u7co>
+力 (Force)
+</button> <button type="button" class="filter-btn" data-unit-cat="pressure" data-astro-cid-avk5u7co>
+压力 / 应力 (Stress)
+</button> <button type="button" class="filter-btn" data-unit-cat="length" data-astro-cid-avk5u7co>
+长度 (Length)
+</button> <button type="button" class="filter-btn" data-unit-cat="angular" data-astro-cid-avk5u7co>
+转速 / 角速度
+</button> </div> <p class="field-hint" style="margin-bottom: 1rem;" data-astro-cid-avk5u7co>
+在任意单位框中输入数值，其余等价单位会立即同步换算（支持小数和科学计数表示）。
+</p> <div id="unit-grid" class="grid-2 unit-grid" data-astro-cid-avk5u7co> <!-- Populated by JS --> </div> </div> </section> </div> </section>  </main> <footer class="site-footer"> <div class="container footer-inner"> <div> <span>© 2023–2026 Lieakks</span> <span aria-hidden="true"> · </span> <span>Keep moving</span> </div> <div class="footer-links"> <a href="/tools/">工具箱</a> <a href="/projects/">项目</a> <a href="/blog/">文章</a> <a href="/now/">近况</a> <a href="/rss.xml">RSS</a> <a href="/sitemap-index.xml">Sitemap</a> <a href="https://github.com/Lieakks" target="_blank" rel="noopener noreferrer">GitHub</a> </div> </div> </footer> <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden> <div class="search-dialog"> <div class="search-input-row"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="8"></circle> <path d="m21 21-4.3-4.3"></path> </svg> <label id="search-modal-title" for="search-input" class="skip-link">全站搜索</label> <input id="search-input" type="search" placeholder="搜索文章、工程计算、图片压缩或开源项目…" autocomplete="off" spellcheck="false"> <button id="close-search-btn" type="button" class="btn btn-sm">ESC</button> </div> <div id="search-results" class="search-results"> <div class="search-empty">输入关键词开始搜索（例如：Ubuntu、螺纹、Playwright、dsh-plugins）</div> </div> <div class="search-footer"> <span>支持 ↑ / ↓ 选择，Enter 打开</span> <span id="search-count">全站离线索引</span> </div> </div> </div> <script>
+  (() => {
+    const modal = document.getElementById('search-modal');
+    const openBtn = document.getElementById('open-search-btn');
+    const closeBtn = document.getElementById('close-search-btn');
+    const input = document.getElementById('search-input');
+    const resultsEl = document.getElementById('search-results');
+    const countEl = document.getElementById('search-count');
+
+    if (!modal || !input || !resultsEl || !countEl) return;
+
+    let indexData = null;
+    let selectedIdx = -1;
+    let currentMatches = [];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function ensureIndex() {
+      if (indexData) return indexData;
+      try {
+        const res = await fetch('/search-index.json');
+        indexData = await res.json();
+        countEl.textContent = `已索引 ${indexData.length} 项内容`;
+      } catch {
+        indexData = [];
+        countEl.textContent = '索引加载失败';
+      }
+      return indexData;
+    }
+
+    function scoreItem(item, terms) {
+      const title = (item.title || '').toLowerCase();
+      const desc = (item.description || '').toLowerCase();
+      const tags = (item.tags || []).join(' ').toLowerCase();
+      const body = (item.content || '').toLowerCase();
+      let score = 0;
+
+      for (const term of terms) {
+        let hit = false;
+        if (title.includes(term)) {
+          score += 12;
+          hit = true;
+        }
+        if (tags.includes(term)) {
+          score += 8;
+          hit = true;
+        }
+        if (desc.includes(term)) {
+          score += 5;
+          hit = true;
+        }
+        if (body.includes(term)) {
+          score += 2;
+          hit = true;
+        }
+        if (!hit) return 0;
+      }
+      return score;
+    }
+
+    function renderResults(query) {
+      if (!indexData) return;
+      const trimmed = query.trim().toLowerCase();
+      if (!trimmed) {
+        currentMatches = indexData.slice(0, 8);
+        selectedIdx = currentMatches.length > 0 ? 0 : -1;
+        countEl.textContent = `推荐入口 · 共 ${indexData.length} 项`;
+      } else {
+        const terms = trimmed.split(/\s+/).filter(Boolean);
+        currentMatches = indexData
+          .map((item) => ({ item, score: scoreItem(item, terms) }))
+          .filter((entry) => entry.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 12)
+          .map((entry) => entry.item);
+        selectedIdx = currentMatches.length > 0 ? 0 : -1;
+        countEl.textContent = `找到 ${currentMatches.length} 条结果`;
+      }
+
+      if (currentMatches.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">没有找到匹配 “${escapeHtml(query)}” 的内容</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = currentMatches
+        .map((item, idx) => {
+          const activeClass = idx === selectedIdx ? ' is-selected' : '';
+          return `
+            <a class="search-item${activeClass}" href="${escapeHtml(item.url)}" data-idx="${idx}">
+              <div class="search-item-head">
+                <span class="search-item-title">${escapeHtml(item.title)}</span>
+                <span class="chip chip-accent">${escapeHtml(item.type)}</span>
+              </div>
+              <div class="search-item-desc">${escapeHtml(item.description)}</div>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
+    function updateSelection(nextIdx) {
+      const items = resultsEl.querySelectorAll('.search-item');
+      if (items.length === 0) return;
+      selectedIdx = (nextIdx + items.length) % items.length;
+      items.forEach((el, i) => {
+        el.classList.toggle('is-selected', i === selectedIdx);
+        if (i === selectedIdx) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function openModal() {
+      modal.removeAttribute('hidden');
+      input.focus();
+      await ensureIndex();
+      renderResults(input.value);
+    }
+
+    function closeModal() {
+      modal.setAttribute('hidden', '');
+    }
+
+    if (openBtn) {
+      openBtn.addEventListener('click', openModal);
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeModal);
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    input.addEventListener('input', () => {
+      renderResults(input.value);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        updateSelection(selectedIdx + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        updateSelection(selectedIdx - 1);
+      } else if (e.key === 'Enter' && selectedIdx >= 0 && currentMatches[selectedIdx]) {
+        e.preventDefault();
+        window.location.href = currentMatches[selectedIdx].url;
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.hasAttribute('hidden')) {
+          openModal();
+        } else {
+          closeModal();
+        }
+      } else if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+        closeModal();
+      }
+    });
+  })();
+</script> </body></html>  <script>
+  (() => {
+    // -----------------------------------------
+    // Tab Switching
+    // -----------------------------------------
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function activateTab(tabName) {
+      tabBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      tabPanels.forEach((panel) => {
+        const active = panel.id === `panel-${tabName}`;
+        if (active) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', '');
+      });
+      if (window.location.hash !== `#${tabName}`) {
+        history.replaceState(null, '', `#${tabName}`);
+      }
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-tab');
+        if (t) activateTab(t);
+      });
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (['thread', 'motor', 'unit'].includes(initialHash)) {
+      activateTab(initialHash);
+    }
+
+    // -----------------------------------------
+    // 1. Metric Thread Table (ISO 261/273 + DIN 912)
+    // -----------------------------------------
+    const THREAD_DATA = [
+      { spec: 'M1.6', pitch: 0.35, tap: 1.25, fine: 1.7, med: 1.8, coarse: 2.0, cbD: 3.5, cbH: 1.8, hex: 1.5 },
+      { spec: 'M2', pitch: 0.4, tap: 1.6, fine: 2.2, med: 2.4, coarse: 2.6, cbD: 4.3, cbH: 2.2, hex: 1.5 },
+      { spec: 'M2.5', pitch: 0.45, tap: 2.05, fine: 2.7, med: 2.9, coarse: 3.1, cbD: 5.0, cbH: 2.7, hex: 2.0 },
+      { spec: 'M3', pitch: 0.5, tap: 2.5, fine: 3.2, med: 3.4, coarse: 3.6, cbD: 6.0, cbH: 3.4, hex: 2.5 },
+      { spec: 'M4', pitch: 0.7, tap: 3.3, fine: 4.3, med: 4.5, coarse: 4.8, cbD: 8.0, cbH: 4.4, hex: 3.0 },
+      { spec: 'M5', pitch: 0.8, tap: 4.2, fine: 5.3, med: 5.5, coarse: 5.8, cbD: 9.5, cbH: 5.4, hex: 4.0 },
+      { spec: 'M6', pitch: 1.0, tap: 5.0, fine: 6.4, med: 6.6, coarse: 7.0, cbD: 11.0, cbH: 6.5, hex: 5.0 },
+      { spec: 'M8', pitch: 1.25, tap: 6.8, fine: 8.4, med: 9.0, coarse: 10.0, cbD: 14.5, cbH: 8.6, hex: 6.0 },
+      { spec: 'M10', pitch: 1.5, tap: 8.5, fine: 10.5, med: 11.0, coarse: 12.0, cbD: 17.5, cbH: 10.6, hex: 8.0 },
+      { spec: 'M12', pitch: 1.75, tap: 10.2, fine: 13.0, med: 13.5, coarse: 14.5, cbD: 20.0, cbH: 12.6, hex: 10.0 },
+      { spec: 'M14', pitch: 2.0, tap: 12.0, fine: 15.0, med: 15.5, coarse: 16.5, cbD: 23.0, cbH: 14.6, hex: 12.0 },
+      { spec: 'M16', pitch: 2.0, tap: 14.0, fine: 17.0, med: 17.5, coarse: 18.5, cbD: 26.0, cbH: 16.6, hex: 14.0 },
+      { spec: 'M20', pitch: 2.5, tap: 17.5, fine: 21.0, med: 22.0, coarse: 24.0, cbD: 33.0, cbH: 20.6, hex: 17.0 },
+      { spec: 'M24', pitch: 3.0, tap: 21.0, fine: 25.0, med: 26.0, coarse: 28.0, cbD: 40.0, cbH: 24.8, hex: 19.0 },
+      { spec: 'M30', pitch: 3.5, tap: 26.5, fine: 31.0, med: 33.0, coarse: 35.0, cbD: 48.0, cbH: 31.0, hex: 22.0 },
+      { spec: 'M36', pitch: 4.0, tap: 32.0, fine: 37.0, med: 39.0, coarse: 42.0, cbD: 58.0, cbH: 37.0, hex: 27.0 },
+    ];
+
+    let selectedSpec = 'M6';
+    const threadSearch = document.getElementById('thread-search');
+    const threadTbody = document.getElementById('thread-tbody');
+    const summaryEl = document.getElementById('selected-thread-summary');
+    const quickPills = document.querySelectorAll('#thread-quick-pills .pill-btn');
+
+    function renderThreadSummary() {
+      const row = THREAD_DATA.find((r) => r.spec === selectedSpec) || THREAD_DATA[6];
+      if (!summaryEl) return;
+      summaryEl.innerHTML = `
+        <div class="summary-header">
+          <div class="summary-title">${row.spec} × ${row.pitch} 粗牙公制螺纹</div>
+          <button type="button" class="btn btn-sm" id="copy-thread-btn">复制该规格参数</button>
+        </div>
+        <div class="summary-metrics tabular">
+          <div class="metric-box">
+            <div class="metric-label">攻丝底孔 Ø</div>
+            <div class="metric-val">${row.tap} mm</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">中装配通孔 (ISO 273)</div>
+            <div class="metric-val">${row.med} mm</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">内六角沉头孔</div>
+            <div class="metric-val">Ø${row.cbD} × ${row.cbH} mm</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">内六角扳手 S</div>
+            <div class="metric-val">${row.hex} mm</div>
+          </div>
+        </div>
+      `;
+
+      const copyBtn = document.getElementById('copy-thread-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const text = `${row.spec}×${row.pitch} | 底孔 Ø${row.tap}mm | 通孔 精${row.fine}/中${row.med}/粗${row.coarse}mm | 沉头 Ø${row.cbD}×${row.cbH}mm | 内六角 S=${row.hex}mm`;
+          try {
+            await navigator.clipboard.writeText(text);
+            copyBtn.textContent = '已复制';
+            setTimeout(() => (copyBtn.textContent = '复制该规格参数'), 1800);
+          } catch {}
+        });
+      }
+    }
+
+    function renderThreadTable() {
+      if (!threadTbody) return;
+      const q = (threadSearch ? threadSearch.value : '').trim().toLowerCase();
+      const filtered = THREAD_DATA.filter((r) => {
+        if (!q) return true;
+        return (
+          r.spec.toLowerCase().includes(q) ||
+          String(r.tap).includes(q) ||
+          String(r.med).includes(q) ||
+          String(r.cbD).includes(q)
+        );
+      });
+
+      threadTbody.innerHTML = filtered
+        .map(
+          (r) => `
+          <tr data-spec="${r.spec}" class="${r.spec === selectedSpec ? 'is-selected' : ''}">
+            <td class="mono">${r.spec}</td>
+            <td>${r.pitch}</td>
+            <td><strong>${r.tap}</strong></td>
+            <td>${r.fine}</td>
+            <td>${r.med}</td>
+            <td>${r.coarse}</td>
+            <td>Ø${r.cbD} × ${r.cbH}</td>
+            <td>${r.hex}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      threadTbody.querySelectorAll('tr').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          const sp = tr.getAttribute('data-spec');
+          if (sp) {
+            selectedSpec = sp;
+            syncPills();
+            renderThreadSummary();
+            renderThreadTable();
+          }
+        });
+      });
+    }
+
+    function syncPills() {
+      quickPills.forEach((p) =>
+        p.classList.toggle('is-active', p.getAttribute('data-spec') === selectedSpec)
+      );
+    }
+
+    quickPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const sp = pill.getAttribute('data-spec');
+        if (sp) {
+          selectedSpec = sp;
+          if (threadSearch) threadSearch.value = '';
+          syncPills();
+          renderThreadSummary();
+          renderThreadTable();
+        }
+      });
+    });
+
+    if (threadSearch) {
+      threadSearch.addEventListener('input', renderThreadTable);
+    }
+
+    renderThreadSummary();
+    renderThreadTable();
+
+    // -----------------------------------------
+    // 2. Motor & Gearbox Calculator
+    // -----------------------------------------
+    const K_MOTOR = 9549.29658551372; // 60 / (2 * Math.PI) * 1000
+    const KGF_CM_PER_NM = 10.197162129779282;
+
+    let solveMode = 'torque';
+    let etaManuallyEdited = false;
+
+    const solveBtns = document.querySelectorAll('#solve-mode-group .filter-btn');
+    const fieldPower = document.getElementById('field-power');
+    const fieldSpeed = document.getElementById('field-speed');
+    const fieldTorque = document.getElementById('field-torque');
+
+    const inputPower = document.getElementById('input-power');
+    const unitPower = document.getElementById('unit-power');
+    const inputSpeed = document.getElementById('input-speed');
+    const inputTorque = document.getElementById('input-torque');
+    const unitTorque = document.getElementById('unit-torque');
+    const inputRatio = document.getElementById('input-ratio');
+    const inputEff = document.getElementById('input-eff');
+    const motorResultsEl = document.getElementById('motor-results');
+    const copyMotorBtn = document.getElementById('copy-motor-btn');
+
+    let latestMotorSummary = '';
+
+    function fmtNum(n) {
+      if (!Number.isFinite(n)) return '—';
+      if (Math.abs(n) >= 1000) return n.toFixed(1);
+      if (Math.abs(n) >= 10) return n.toFixed(2);
+      if (Math.abs(n) >= 0.1) return n.toFixed(3);
+      return n.toPrecision(4);
+    }
+
+    function updateMotorMode(mode) {
+      solveMode = mode;
+      solveBtns.forEach((b) =>
+        b.classList.toggle('is-active', b.getAttribute('data-mode') === mode)
+      );
+      if (fieldPower) fieldPower.hidden = mode === 'power';
+      if (fieldSpeed) fieldSpeed.hidden = mode === 'speed';
+      if (fieldTorque) fieldTorque.hidden = mode === 'torque';
+      computeMotor();
+    }
+
+    function computeMotor() {
+      if (!motorResultsEl) return;
+
+      const rawP = parseFloat(inputPower?.value || '0');
+      const pUnit = unitPower?.value || 'kW';
+      const rawN = parseFloat(inputSpeed?.value || '0');
+      const rawT = parseFloat(inputTorque?.value || '0');
+      const tUnit = unitTorque?.value || 'Nm';
+
+      const ratio = Math.max(0.0001, parseFloat(inputRatio?.value || '1') || 1);
+      const effPct = Math.min(100, Math.max(1, parseFloat(inputEff?.value || '100') || 100));
+      const eta = effPct / 100;
+
+      let pKw = pUnit === 'W' ? rawP / 1000 : rawP;
+      let tNm =
+        tUnit === 'kgfcm'
+          ? rawT / KGF_CM_PER_NM
+          : tUnit === 'mNm'
+            ? rawT / 1000
+            : rawT;
+      let nRpm = rawN;
+
+      let valid = true;
+      let errMsg = '';
+
+      if (solveMode === 'torque') {
+        if (nRpm <= 0 || pKw < 0) {
+          valid = false;
+          errMsg = '请输入有效功率 (≥0) 和转速 (>0 rpm)';
+        } else {
+          tNm = (K_MOTOR * pKw) / nRpm;
+        }
+      } else if (solveMode === 'power') {
+        if (nRpm < 0 || tNm < 0) {
+          valid = false;
+          errMsg = '请输入有效扭矩 (≥0) 和转速 (≥0 rpm)';
+        } else {
+          pKw = (tNm * nRpm) / K_MOTOR;
+        }
+      } else if (solveMode === 'speed') {
+        if (tNm <= 0 || pKw < 0) {
+          valid = false;
+          errMsg = '请输入有效功率 (≥0) 和扭矩 (>0)';
+        } else {
+          nRpm = (K_MOTOR * pKw) / tNm;
+        }
+      }
+
+      if (!valid) {
+        motorResultsEl.innerHTML = `<div class="res-tile" style="grid-column: 1 / -1;"><div class="res-tile-label">输入提示</div><div class="res-tile-val" style="font-size:0.95rem;">${errMsg}</div></div>`;
+        latestMotorSummary = '';
+        return;
+      }
+
+      const omegaMotor = (2 * Math.PI * nRpm) / 60;
+      const nOut = nRpm / ratio;
+      const tOutNm = tNm * ratio * eta;
+      const pOutKw = pKw * eta;
+
+      motorResultsEl.innerHTML = `
+        <div class="res-tile ${solveMode === 'power' ? 'is-highlight' : ''}">
+          <div class="res-tile-label">电机轴功率 P</div>
+          <div class="res-tile-val">${fmtNum(pKw)} kW</div>
+          <div class="res-tile-sub">${fmtNum(pKw * 1000)} W</div>
+        </div>
+        <div class="res-tile ${solveMode === 'speed' ? 'is-highlight' : ''}">
+          <div class="res-tile-label">电机转速 n / 角速度 ω</div>
+          <div class="res-tile-val">${fmtNum(nRpm)} rpm</div>
+          <div class="res-tile-sub">${fmtNum(omegaMotor)} rad/s</div>
+        </div>
+        <div class="res-tile ${solveMode === 'torque' ? 'is-highlight' : ''}">
+          <div class="res-tile-label">电机额定扭矩 T</div>
+          <div class="res-tile-val">${fmtNum(tNm)} N·m</div>
+          <div class="res-tile-sub">${fmtNum(tNm * KGF_CM_PER_NM)} kgf·cm</div>
+        </div>
+        <div class="res-tile is-highlight">
+          <div class="res-tile-label">减速机输出 (i=${ratio}, η=${effPct}%)</div>
+          <div class="res-tile-val">${fmtNum(tOutNm)} N·m</div>
+          <div class="res-tile-sub">@ ${fmtNum(nOut)} rpm · ${fmtNum(tOutNm * KGF_CM_PER_NM)} kgf·cm · ${fmtNum(pOutKw)} kW</div>
+        </div>
+      `;
+
+      latestMotorSummary = `电机 P=${fmtNum(pKw)}kW (${fmtNum(pKw * 1000)}W), n=${fmtNum(nRpm)}rpm, T=${fmtNum(tNm)}N·m (${fmtNum(tNm * KGF_CM_PER_NM)}kgf·cm) | 减速机(i=${ratio}, η=${effPct}%): 输出 ${fmtNum(nOut)}rpm, ${fmtNum(tOutNm)}N·m (${fmtNum(tOutNm * KGF_CM_PER_NM)}kgf·cm)`;
+    }
+
+    solveBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = btn.getAttribute('data-mode');
+        if (m) updateMotorMode(m);
+      });
+    });
+
+    if (inputRatio) {
+      inputRatio.addEventListener('input', () => {
+        const r = parseFloat(inputRatio.value || '1');
+        if (!etaManuallyEdited && inputEff) {
+          inputEff.value = r > 1 ? '90' : '100';
+        }
+        computeMotor();
+      });
+    }
+
+    if (inputEff) {
+      inputEff.addEventListener('input', () => {
+        etaManuallyEdited = true;
+        computeMotor();
+      });
+    }
+
+    [inputPower, unitPower, inputSpeed, inputTorque, unitTorque].forEach((el) => {
+      if (el) el.addEventListener('input', computeMotor);
+      if (el) el.addEventListener('change', computeMotor);
+    });
+
+    if (copyMotorBtn) {
+      copyMotorBtn.addEventListener('click', async () => {
+        if (!latestMotorSummary) return;
+        try {
+          await navigator.clipboard.writeText(latestMotorSummary);
+          copyMotorBtn.textContent = '已复制';
+          setTimeout(() => (copyMotorBtn.textContent = '复制计算摘要'), 1800);
+        } catch {}
+      });
+    }
+
+    computeMotor();
+
+    // -----------------------------------------
+    // 3. Engineering Unit Converter
+    // -----------------------------------------
+    const UNIT_CATEGORIES = {
+      torque: {
+        defaultUnit: 'Nm',
+        defaultVal: 100,
+        units: [
+          { key: 'Nm', name: '牛顿·米', symbol: 'N·m', toBase: 1 },
+          { key: 'kgfcm', name: '千克力·厘米', symbol: 'kgf·cm', toBase: 0.0980665 },
+          { key: 'kgfm', name: '千克力·米', symbol: 'kgf·m', toBase: 9.80665 },
+          { key: 'mNm', name: '毫牛·米', symbol: 'mN·m', toBase: 0.001 },
+          { key: 'Nmm', name: '牛顿·毫米', symbol: 'N·mm', toBase: 0.001 },
+          { key: 'lbfft', name: '磅力·英尺', symbol: 'lbf·ft', toBase: 1.355817948 },
+        ],
+      },
+      force: {
+        defaultUnit: 'N',
+        defaultVal: 100,
+        units: [
+          { key: 'N', name: '牛顿', symbol: 'N', toBase: 1 },
+          { key: 'kN', name: '千牛', symbol: 'kN', toBase: 1000 },
+          { key: 'kgf', name: '千克力', symbol: 'kgf', toBase: 9.80665 },
+          { key: 'lbf', name: '磅力', symbol: 'lbf', toBase: 4.448221615 },
+        ],
+      },
+      pressure: {
+        defaultUnit: 'MPa',
+        defaultVal: 1,
+        units: [
+          { key: 'MPa', name: '兆帕 / N/mm²', symbol: 'MPa', toBase: 1e6 },
+          { key: 'kPa', name: '千帕', symbol: 'kPa', toBase: 1e3 },
+          { key: 'Pa', name: '帕斯卡', symbol: 'Pa', toBase: 1 },
+          { key: 'GPa', name: '吉帕', symbol: 'GPa', toBase: 1e9 },
+          { key: 'bar', name: '巴', symbol: 'bar', toBase: 1e5 },
+          { key: 'psi', name: '磅/平方英寸', symbol: 'psi', toBase: 6894.757293 },
+          { key: 'kgfcm2', name: '千克力/cm²', symbol: 'kgf/cm²', toBase: 98066.5 },
+        ],
+      },
+      length: {
+        defaultUnit: 'mm',
+        defaultVal: 25.4,
+        units: [
+          { key: 'mm', name: '毫米', symbol: 'mm', toBase: 1 },
+          { key: 'cm', name: '厘米', symbol: 'cm', toBase: 10 },
+          { key: 'm', name: '米', symbol: 'm', toBase: 1000 },
+          { key: 'um', name: '微米 (μm)', symbol: 'μm', toBase: 0.001 },
+          { key: 'inch', name: '英寸', symbol: 'in', toBase: 25.4 },
+          { key: 'mil', name: '密耳 (千分之一英寸)', symbol: 'mil', toBase: 0.0254 },
+        ],
+      },
+      angular: {
+        defaultUnit: 'rpm',
+        defaultVal: 1500,
+        units: [
+          { key: 'rpm', name: '转/分钟', symbol: 'rpm', toBase: (2 * Math.PI) / 60 },
+          { key: 'rads', name: '弧度/秒', symbol: 'rad/s', toBase: 1 },
+          { key: 'degs', name: '度/秒', symbol: 'deg/s', toBase: Math.PI / 180 },
+          { key: 'rps', name: '转/秒 (Hz)', symbol: 'rps', toBase: 2 * Math.PI },
+        ],
+      },
+    };
+
+    let activeUnitCat = 'torque';
+    const unitCatBtns = document.querySelectorAll('#unit-cat-bar .filter-btn');
+    const unitGrid = document.getElementById('unit-grid');
+
+    function formatConverted(num) {
+      if (!Number.isFinite(num)) return '';
+      if (num === 0) return '0';
+      const abs = Math.abs(num);
+      if (abs >= 1e7 || abs < 1e-4) {
+        return Number(num.toPrecision(6)).toExponential();
+      }
+      return String(Number(num.toPrecision(7)));
+    }
+
+    function renderUnitGrid(catKey) {
+      if (!unitGrid) return;
+      const cat = UNIT_CATEGORIES[catKey];
+      if (!cat) return;
+
+      const baseDef = cat.units.find((u) => u.key === cat.defaultUnit) || cat.units[0];
+      const baseVal = cat.defaultVal * baseDef.toBase;
+
+      unitGrid.innerHTML = cat.units
+        .map((u) => {
+          const val = formatConverted(baseVal / u.toBase);
+          return `
+            <div class="unit-item">
+              <div class="unit-item-head">
+                <span class="unit-item-name">${u.name}</span>
+                <span class="unit-item-symbol">${u.symbol}</span>
+              </div>
+              <div class="unit-input-row">
+                <input
+                  type="number"
+                  step="any"
+                  class="input-control tabular"
+                  data-unit-key="${u.key}"
+                  value="${val}"
+                  aria-label="${u.name}"
+                />
+                <button type="button" class="btn btn-sm unit-copy-btn" data-copy-key="${u.key}">
+                  复制
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const inputs = Array.from(unitGrid.querySelectorAll('input[data-unit-key]'));
+      inputs.forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const k = inp.getAttribute('data-unit-key');
+          const def = cat.units.find((u) => u.key === k);
+          if (!def) return;
+          const entered = parseFloat(inp.value);
+          if (!Number.isFinite(entered)) {
+            inputs.forEach((other) => {
+              if (other !== inp) other.value = '';
+            });
+            return;
+          }
+          const newBase = entered * def.toBase;
+          inputs.forEach((other) => {
+            if (other === inp) return;
+            const ok = other.getAttribute('data-unit-key');
+            const odef = cat.units.find((u) => u.key === ok);
+            if (odef) {
+              other.value = formatConverted(newBase / odef.toBase);
+            }
+          });
+        });
+      });
+
+      unitGrid.querySelectorAll('.unit-copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const k = btn.getAttribute('data-copy-key');
+          const target = unitGrid.querySelector(`input[data-unit-key="${k}"]`);
+          const def = cat.units.find((u) => u.key === k);
+          if (!target || !def) return;
+          try {
+            await navigator.clipboard.writeText(`${target.value} ${def.symbol}`);
+            btn.textContent = '已复制';
+            setTimeout(() => (btn.textContent = '复制'), 1500);
+          } catch {}
+        });
+      });
+    }
+
+    unitCatBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-unit-cat');
+        if (!cat) return;
+        activeUnitCat = cat;
+        unitCatBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        renderUnitGrid(cat);
+      });
+    });
+
+    renderUnitGrid(activeUnitCat);
+  })();
+</script>
